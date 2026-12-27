@@ -226,8 +226,17 @@
     display: flex; gap: 8px;
     overflow-x: auto; padding: 2px 4px 6px 2px;
     scrollbar-width: none;
+    cursor: grab;
+    -webkit-overflow-scrolling: touch;
   }
+  .jump-chips.dragging { cursor: grabbing; user-select: none; }
   .jump-chips::-webkit-scrollbar { display: none; }
+  @media (pointer: fine) {
+    .jump-chips { scrollbar-width: thin; scrollbar-color: var(--line-soft) transparent; padding-bottom: 8px; }
+    .jump-chips::-webkit-scrollbar { display: block; height: 6px; }
+    .jump-chips::-webkit-scrollbar-thumb { background: var(--line-soft); border-radius: 999px; }
+    .jump-chips::-webkit-scrollbar-track { background: transparent; }
+  }
   .jump-chip {
     flex: none; min-width: 48px; min-height: 44px; padding: 0 10px;
     border: 2px solid var(--line); border-radius: 12px;
@@ -713,7 +722,46 @@
     refresh();
   });
 
+  var chipDragged = false;
+  var dragActive = false;
+  var dragStartX = 0;
+  var dragStartScroll = 0;
+
+  jumpEl.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    dragActive = true;
+    chipDragged = false;
+    dragStartX = e.clientX;
+    dragStartScroll = jumpEl.scrollLeft;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!dragActive) return;
+    var dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 4) {
+      chipDragged = true;
+      jumpEl.classList.add('dragging');
+      jumpEl.scrollLeft = dragStartScroll - dx;
+    }
+  });
+  window.addEventListener('pointerup', function () {
+    if (!dragActive) return;
+    dragActive = false;
+    jumpEl.classList.remove('dragging');
+  });
+  jumpEl.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && jumpEl.scrollWidth > jumpEl.clientWidth) {
+      e.preventDefault();
+      jumpEl.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+
   jumpEl.addEventListener('click', function (e) {
+    if (chipDragged) {
+      chipDragged = false;
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
     var chip = e.target.closest ? e.target.closest('.jump-chip') : null;
     if (!chip) return;
     var ep = chip.dataset.ep;
