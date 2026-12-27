@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFC42E">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16120A">
+<title>내일 뭐 먹지? 재료 모음</title>
+<style>
+  /*
+    이 페이지가 될 수 있던 것 셋:
+    1) 재래시장 손팻말 가격판 — 마리골드 옐로 판 위 검은 붓글씨와 빨간 값표
+    2) 쇠 냉장고 문 자석 메모판 — 스틸 그레이 바탕에 자석과 화이트보드
+    3) 배달 전표 철 — 열감지 흰 종이와 모노스페이스 바코드
+
+    고른 것: ① 재래시장 손팻말 가격판.
+    '내일 뭐 먹지?' 노란 간판·물음표 로고와 '재료 사러 가기'라는 용도가 한 몸이 되고,
+    가격·배송 뱃지·단추가 팻말에 붙은 종이 티켓처럼 또렷하게 읽힌다.
+    바탕은 간판의 마리골드 옐로(#FFC42E), 그 위에 크림색(#FFFBF0) 종이 카드를
+    검은 테두리와 단단한 그림자로 얹는다. 값은 빨간 도장(#B5300A),
+    '쿠팡 보러가기'만 파란 단추(#2555D4)로 튀게 두고, 나머지는 노랑·검정·크림 세 가지로만 말한다.
+    다크 모드는 같은 간판에 불을 끈 밤시장: 밤 갈색 바탕에 크림 글씨, 노란 단추는 그대로 둔다.
+    글자는 제목에 Jua(둥글고 친근한 간판체), 읽는 글에 Pretendard.
+  */
+
+  :root {
+    color-scheme: light dark;
+    --ground: #FFC42E;
+    --ground-hi: #FFD65C;
+    --ground-soft: #4A3818;
+    --ground-dot: rgba(36, 28, 14, .08);
+    --ink: #241C0E;
+    --ink-soft: #63502F;
+    --card: #FFFBF0;
+    --field: #FFFFFF;
+    --tile: #FFF3D4;
+    --line: #241C0E;
+    --line-soft: rgba(36, 28, 14, .16);
+    --price: #B02C07;
+    --cta: #2555D4;
+    --cta-ink: #FFFFFF;
+    --focus: #12328C;
+    --shadow: #241C0E;
+    --head-hover: #FFF2CD;
+    --disclosure-bg: rgba(255, 251, 240, .82);
+    --rocket-bg: #E0EAFF;
+    --rocket-ink: #16388F;
+    --fresh-bg: #D5F3E0;
+    --fresh-ink: #0B5A3B;
+    --none-bg: #FFEBC2;
+    --none-ink: #604500;
+    --mark-bg: #FFE066;
+    --mark-ink: #241C0E;
+    --display: Jua, Pretendard, system-ui, sans-serif;
+    --read: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #16120A;
+      --ground-hi: #251C0E;
+      --ground-soft: #D8C7A5;
+      --ground-dot: rgba(255, 220, 140, .06);
+      --ink: #FFF3D8;
+      --ink-soft: #D2C0A0;
+      --card: #251F14;
+      --field: #1B1610;
+      --tile: #302819;
+      --line: #7A6746;
+      --line-soft: rgba(255, 240, 205, .15);
+      --price: #FF9E63;
+      --cta: #2A5BE0;
+      --cta-ink: #FFFFFF;
+      --focus: #FFD44A;
+      --shadow: #000000;
+      --head-hover: #302819;
+      --disclosure-bg: rgba(37, 31, 20, .92);
+      --rocket-bg: rgba(110, 160, 255, .22);
+      --rocket-ink: #B7CEFF;
+      --fresh-bg: rgba(80, 220, 150, .2);
+      --fresh-ink: #9AEEBD;
+      --none-bg: rgba(255, 200, 70, .16);
+      --none-ink: #FFDB93;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--ground);
+    background-image:
+      radial-gradient(var(--ground-dot) 1.1px, transparent 1.4px),
+      linear-gradient(180deg, var(--ground-hi) 0, var(--ground) 420px);
+    background-size: 20px 20px, 100% 100%;
+    background-repeat: repeat, no-repeat;
+    color: var(--ink);
+    font-family: var(--read);
+    font-size: 16px;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+    padding: calc(14px + env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom));
+  }
+  mark { background: var(--mark-bg); color: var(--mark-ink); padding: 0 1px; border-radius: 3px; }
+  button, input, select { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--card); color: var(--ink);
+    padding: 10px 14px; border-radius: 12px; border: 2px solid var(--line);
+    font-weight: 800; text-decoration: none;
+  }
+  .skip:focus { left: 12px; top: 12px; z-index: 99; }
+
+  .layout { max-width: 1080px; margin: 0 auto; display: grid; gap: 14px; }
+  .side { display: grid; gap: 12px; min-width: 0; }
+  .list-col { min-width: 0; display: grid; gap: 14px; }
+
+  /* ── 간판 머리 ─────────────────────────── */
+  .masthead { display: grid; gap: 10px; padding: 2px 2px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 72px; height: 72px; flex: none; display: block;
+    border-radius: 50%; border: 2.5px solid var(--line);
+    background: #FFF7DC; box-shadow: 3px 3px 0 var(--shadow);
+  }
+  .brand-txt { min-width: 0; }
+  h1 {
+    margin: 0;
+    font-family: var(--display); font-weight: 400;
+    font-size: 29px; line-height: 1.15; letter-spacing: -.01em;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px;
+    color: var(--ink);
+  }
+  .h1-sub {
+    display: inline-block; font-size: 19px; line-height: 1;
+    padding: 5px 10px 6px; border-radius: 10px;
+    background: var(--ink); color: var(--ground);
+    box-shadow: 2px 2px 0 var(--shadow);
+  }
+  .tagline { margin: 4px 0 0; font-size: 14px; line-height: 1.45; font-weight: 700; color: var(--ink); }
+  .handle { margin: 3px 0 0; font-size: 13px; font-weight: 800; color: var(--ground-soft); }
+  .disclosure {
+    margin: 0; padding: 9px 12px;
+    border: 1.5px dashed var(--line); border-radius: 12px;
+    background: var(--disclosure-bg);
+    font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--ink);
+  }
+
+  /* ── 검색·정렬 팻말 ────────────────────── */
+  .panel {
+    background: var(--card);
+    border: 2.5px solid var(--line); border-radius: 20px;
+    box-shadow: 4px 4px 0 var(--shadow);
+    padding: 14px 14px 12px;
+    display: grid; gap: 10px;
+  }
+  .search { position: relative; }
+  .search .lens {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 20px; height: 20px; color: var(--ink-soft); pointer-events: none;
+  }
+  .search input {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 50px;
+    padding: 0 48px 0 40px;
+    border: 2px solid var(--line); border-radius: 14px;
+    background: var(--field); color: var(--ink);
+    font-size: 16px; font-weight: 600; line-height: 1.2;
+  }
+  .search input::placeholder { color: var(--ink-soft); opacity: 1; font-weight: 600; }
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+  .search input:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .clear {
+    position: absolute; right: 3px; top: 3px;
+    width: 44px; height: 44px; padding: 0;
+    border: 0; border-radius: 12px; background: transparent;
+    color: var(--ink-soft); cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .clear svg { width: 20px; height: 20px; }
+  .clear:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+  .field-row { display: flex; gap: 8px; align-items: stretch; }
+  .select-wrap { position: relative; flex: 1 1 130px; min-width: 0; }
+  .select-wrap select {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 48px;
+    padding: 0 32px 0 12px;
+    border: 2px solid var(--line); border-radius: 12px;
+    background: var(--field); color: var(--ink);
+    font-size: 14px; font-weight: 800;
+    box-shadow: 2px 2px 0 var(--shadow);
+    text-overflow: ellipsis; cursor: pointer;
+  }
+  .select-wrap select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .select-wrap .caret {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; color: var(--ink); pointer-events: none;
+  }
+  .seg {
+    display: inline-flex; flex: none;
+    border: 2px solid var(--line); border-radius: 12px;
+    background: var(--field); overflow: hidden;
+    box-shadow: 2px 2px 0 var(--shadow);
+  }
+  .seg button {
+    -webkit-appearance: none; appearance: none;
+    min-height: 44px; padding: 0 12px;
+    border: 0; background: transparent; color: var(--ink);
+    font-size: 14px; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer;
+  }
+  .seg button + button { border-left: 2px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+  .seg button:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; }
+  .seg button:not([aria-pressed="true"]):hover { background: var(--head-hover); }
+
+  .jump { display: grid; gap: 6px; }
+  .jump-label { font-size: 12.5px; font-weight: 800; color: var(--ink-soft); }
+  .jump-chips {
+    display: flex; gap: 8px;
+    overflow-x: auto; padding: 2px 4px 6px 2px;
+    scrollbar-width: none;
+  }
+  .jump-chips::-webkit-scrollbar { display: none; }
+  .jump-chip {
+    flex: none; min-width: 48px; min-height: 44px; padding: 0 10px;
+    border: 2px solid var(--line); border-radius: 12px;
+    background: var(--field); color: var(--ink);
+    font-family: var(--display); font-size: 18px; line-height: 1;
+    box-shadow: 2px 2px 0 var(--shadow); cursor: pointer;
+  }
+  .jump-chip:hover { background: var(--head-hover); }
+  .jump-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .jump-chip:active { transform: translate(2px, 2px); box-shadow: none; }
+  .jump-chip.on { background: var(--ink); color: var(--ground); box-shadow: none; transform: translate(2px, 2px); }
+
+  .status-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 2px; padding-top: 10px;
+    border-top: 2px dashed var(--line-soft);
+  }
+  .result { margin: 0; min-width: 0; font-size: 13px; line-height: 1.4; font-weight: 700; color: var(--ink); }
+  .btn {
+    -webkit-appearance: none; appearance: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 12px; flex: none;
+    border: 2px solid var(--line); border-radius: 12px;
+    background: var(--field); color: var(--ink);
+    font-size: 13.5px; font-weight: 800; line-height: 1; white-space: nowrap;
+    box-shadow: 2px 2px 0 var(--shadow); cursor: pointer;
+  }
+  .btn:hover { background: var(--head-hover); }
+  .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+  /* ── 편별 종이 카드 ────────────────────── */
+  .list { display: grid; gap: 14px; min-width: 0; }
+  .ep {
+    background: var(--card);
+    border: 2.5px solid var(--line); border-radius: 20px;
+    box-shadow: 4px 4px 0 var(--shadow);
+    scroll-margin-top: 12px;
+  }
+  .ep-h { margin: 0; }
+  .ep-head {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; min-height: 82px; padding: 12px 12px 8px;
+    display: grid; grid-template-columns: 64px minmax(0, 1fr) 26px; align-items: center; gap: 12px;
+    border: 0; border-radius: 17px 17px 0 0; background: transparent; color: inherit;
+    text-align: left; cursor: pointer;
+  }
+  .ep-head:hover { background: var(--head-hover); }
+  .ep.open .ep-head:hover { background: transparent; }
+  .ep-head:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+  .thumb {
+    width: 64px; height: 64px; display: block; flex: none;
+    border-radius: 14px; overflow: hidden;
+    border: 2px solid var(--line); background: var(--tile);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb.fallback {
+    display: grid; place-items: center;
+    border-style: dashed;
+    background: repeating-linear-gradient(135deg, #FFE07A 0 9px, #FFC42E 9px 18px);
+    font-family: var(--display); font-size: 22px; line-height: 1; color: #3A2600;
+  }
+
+  .ep-text { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .ep-no {
+    display: inline-block;
+    font-family: var(--display); font-size: 13px; line-height: 1;
+    padding: 3px 7px 4px; border-radius: 7px; letter-spacing: .02em;
+    background: var(--ink); color: var(--ground);
+  }
+  .ep-name { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
+  .ep-subbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 0 12px 12px 12px;
+  }
+  .ep-meta { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--ink-soft); }
+  .shorts-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    flex: none; min-height: 36px; padding: 0 11px 0 9px;
+    border: 1.8px solid var(--line); border-radius: 999px;
+    background: #FFF0EE; color: #C02617;
+    font-size: 13px; font-weight: 800; line-height: 1; text-decoration: none; white-space: nowrap;
+    box-shadow: 2px 2px 0 var(--shadow);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  @media (prefers-color-scheme: dark) {
+    .shorts-link { background: rgba(255, 100, 82, .2); color: #FFB3A7; }
+  }
+  .shorts-link svg { width: 14px; height: 14px; }
+  .shorts-link:hover { filter: brightness(0.97); }
+  .shorts-link:active { transform: translate(2px, 2px); box-shadow: none; }
+  .shorts-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .shorts-none {
+    font-size: 12px; font-weight: 700; color: var(--ink-soft);
+    padding: 4px 8px; border-radius: 999px; border: 1.5px dashed var(--line-soft);
+    white-space: nowrap;
+  }
+  .chev { width: 26px; height: 26px; display: grid; place-items: center; color: var(--ink); transition: transform .18s ease; }
+  .chev svg { width: 22px; height: 22px; }
+  .ep.open .chev { transform: rotate(180deg); }
+
+  .ep-body { padding: 2px 12px 14px; border-top: 2px dashed var(--line-soft); }
+  .group { padding-top: 12px; }
+  .group-title {
+    margin: 0 0 8px; display: flex; align-items: center; gap: 8px;
+    font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.2; color: var(--ink);
+  }
+  .group-count {
+    font-family: var(--read); font-size: 12.5px; font-weight: 800; line-height: 1.2;
+    padding: 2px 8px 3px; border-radius: 999px;
+    background: var(--tile); border: 1.5px solid var(--line-soft); color: var(--ink-soft);
+  }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+
+  .item {
+    background: var(--tile);
+    border: 1.5px solid var(--line-soft); border-radius: 14px;
+    padding: 11px 12px;
+  }
+  .item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .ing { margin: 0; min-width: 0; font-size: 17px; font-weight: 800; line-height: 1.38; letter-spacing: -.01em; }
+  .price {
+    margin: 0; flex: none; white-space: nowrap;
+    font-size: 16.5px; font-weight: 800; line-height: 1.38; color: var(--price);
+    font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+  }
+  .prod { margin: 3px 0 0; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--ink-soft); }
+  .note { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+  .item-foot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 6px 10px; border-radius: 999px; border: 1.5px solid transparent;
+    font-size: 12.5px; font-weight: 800; line-height: 1; white-space: nowrap;
+  }
+  .badge-rocket { background: var(--rocket-bg); color: var(--rocket-ink); }
+  .badge-fresh { background: var(--fresh-bg); color: var(--fresh-ink); }
+  .badge-none { background: var(--none-bg); color: var(--none-ink); border-color: var(--line-soft); }
+
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; padding: 0 13px 0 15px;
+    border: 2px solid var(--line); border-radius: 12px;
+    background: var(--cta); color: var(--cta-ink);
+    font-size: 15px; font-weight: 800; line-height: 1; text-decoration: none; white-space: nowrap;
+    box-shadow: 2px 2px 0 var(--shadow);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .cta svg { width: 16px; height: 16px; }
+  .cta:hover { filter: brightness(1.07); }
+  .cta:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--shadow); }
+  .cta:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .empty {
+    background: var(--card); border: 2px dashed var(--line); border-radius: 20px;
+    box-shadow: 4px 4px 0 var(--shadow);
+    padding: 26px 18px; text-align: center;
+  }
+  .empty h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.25; }
+  .empty p { margin: 0 auto 16px; max-width: 30em; font-size: 14px; line-height: 1.55; font-weight: 600; color: var(--ink-soft); }
+
+  footer {
+    padding: 6px 4px 0; display: grid; gap: 4px;
+    font-size: 13px; line-height: 1.55; font-weight: 600; color: var(--ground-soft);
+  }
+  footer p { margin: 0; }
+  footer strong { color: var(--ink); font-weight: 800; }
+
+  @media (min-width: 920px) {
+    .layout { grid-template-columns: 352px minmax(0, 1fr); column-gap: 24px; align-items: start; }
+    .side {
+      position: sticky; top: 14px;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto; padding: 2px 6px 6px 2px;
+      scrollbar-width: thin;
+    }
+    .list-col { grid-column: 2; grid-row: 1; }
+    footer { grid-column: 1 / -1; }
+    .ep-name { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#list">재료 목록으로 건너뛰기</a>
+
+<div class="layout">
+  <div class="side">
+    <header class="masthead">
+      <div class="brand">
+        <img class="logo" src="assets/logo.png" width="72" height="72" alt="내일 뭐 먹지? 로고">
+        <div class="brand-txt">
+          <h1>내일 뭐 먹지? <span class="h1-sub">재료 모음</span></h1>
+          <p class="tagline">쇼츠에 나온 재료를 편별로 모았어요. 골라서 쿠팡에서 바로 담아 보세요.</p>
+          <p class="handle">@naeil_menu · 요리 쇼츠</p>
+        </div>
+      </div>
+      <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </header>
+
+    <section class="panel" aria-label="검색과 정렬">
+      <div class="search">
+        <svg class="lens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+        <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="메뉴명·재료명 검색 (예: 양파)" aria-label="메뉴명 또는 재료명 검색">
+        <button id="clear" class="clear" type="button" aria-label="검색어 지우기" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+
+      <div class="field-row">
+        <div class="select-wrap">
+          <select id="sort" aria-label="정렬 순서">
+            <option value="desc">최신순 (012 → 001)</option>
+            <option value="asc">001부터</option>
+          </select>
+          <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </div>
+        <div class="seg" role="group" aria-label="재료 구분 필터">
+          <button type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" data-filter="main" aria-pressed="false">주재료만</button>
+        </div>
+      </div>
+
+      <div class="jump">
+        <span class="jump-label" id="jumpLabel">편 번호로 바로가기</span>
+        <div class="jump-chips" id="jumpChips" role="group" aria-labelledby="jumpLabel"><button type="button" class="jump-chip on" data-ep="012" aria-label="012편 김신영 양념게장 소스 봄동비빔국수 바로가기" aria-pressed="true">012</button><button type="button" class="jump-chip" data-ep="011" aria-label="011편 정승제 걸쭉한 쌀라면 바로가기" aria-pressed="false">011</button><button type="button" class="jump-chip" data-ep="010" aria-label="010편 순두부 열라면 바로가기" aria-pressed="false">010</button><button type="button" class="jump-chip" data-ep="009" aria-label="009편 한가인 원팬 토마토 치킨 카레 바로가기" aria-pressed="false">009</button><button type="button" class="jump-chip" data-ep="008" aria-label="008편 김풍 토마토당면탕 바로가기" aria-pressed="false">008</button><button type="button" class="jump-chip" data-ep="007" aria-label="007편 김설현 짜장라면 바로가기" aria-pressed="false">007</button><button type="button" class="jump-chip" data-ep="006" aria-label="006편 전현무 계란김국 바로가기" aria-pressed="false">006</button><button type="button" class="jump-chip" data-ep="005" aria-label="005편 밀푀유 나베 바로가기" aria-pressed="false">005</button><button type="button" class="jump-chip" data-ep="004" aria-label="004편 젼언니 쪽파라면 바로가기" aria-pressed="false">004</button><button type="button" class="jump-chip" data-ep="003" aria-label="003편 딸기 머랭롤 바로가기" aria-pressed="false">003</button><button type="button" class="jump-chip" data-ep="002" aria-label="002편 두부조림 바로가기" aria-pressed="false">002</button><button type="button" class="jump-chip" data-ep="001" aria-label="001편 기사식당st 제육볶음 바로가기" aria-pressed="false">001</button></div>
+      </div>
+
+      <div class="status-row">
+        <p class="result" id="result" role="status" aria-live="polite">12편 · 재료 123개 · 쿠팡 링크 122개</p>
+        <button id="toggleAll" class="btn" type="button">모두 펼치기</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="list-col">
+    <main id="list" class="list" aria-label="편별 재료 목록"><article class="ep open" id="ep-012" data-ep="012"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="true" aria-controls="body-012"><span class="thumb"><img src="assets/e012.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">012</span><span class="ep-name">김신영 양념게장 소스 봄동비빔국수</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 6개 · 쿠팡 링크 6개</span><a class="shorts-link" href="https://youtube.com/shorts/3IZKBaJATgI" target="_blank" rel="noopener" aria-label="김신영 양념게장 소스 봄동비빔국수 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-012"><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>3</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">봄동 (반 포기)</p><span class="price">2,980원~3,480원</span></div><p class="prod">국내산 봄동 500g</p><p class="note">가격 추적기 기준 2,980원(12/27)·3,480원(12/26) / 푸른 잎 위주, 씻어 물기 제거</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOf31ODAjY" target="_blank" rel="noopener" aria-label="봄동 (반 포기) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">소면 (200g)</p><span class="price">2,290원</span></div><p class="prod">오뚜기옛날 국수 소면 500g</p><p class="note">삶아 찬물에 헹궈 물기 짬</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOhaze2nKK" target="_blank" rel="noopener" aria-label="소면 (200g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">남은 양념게장 양념장 (4~5T)</p><span class="price">9,200원</span></div><p class="prod">the푸짐한 정성가득 양념게장(냉동) 500g</p><p class="note">남은 양념게장 양념장 4~5T — 양념게장 구매 후 양념만 사용 / 게 살/양념 베이스</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOg1Sbgxiu" target="_blank" rel="noopener" aria-label="남은 양념게장 양념장 (4~5T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>3</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">매실청 (1.5T)</p><span class="price">5,510원</span></div><p class="prod">곰곰 매실청 500g</p><p class="note">공통 — 001(매실액)·012(매실청) 같은 링크 재사용 가능 / 한 바퀴 둘러요</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOhXocb216" target="_blank" rel="noopener" aria-label="매실청 (1.5T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">참기름 (1.5T)</p><span class="price">10,110원</span></div><p class="prod">오뚜기 고소한 참기름 320ml</p><p class="note">공통 — 002·006·008·012 재사용 · 가격 기준 12/9 / 마지막에 둘러서</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOhQxSBYHY" target="_blank" rel="noopener" aria-label="참기름 (1.5T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">통깨 (약간)</p><span class="price">3,920원</span></div><p class="prod">오뚜기옛날 볶음 참깨 100g</p><p class="note">공통 — 002·012 재사용(통깨=볶음참깨) / 완성 위에 솔솔</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOhkz5sDxA" target="_blank" rel="noopener" aria-label="통깨 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article>
+<article class="ep" id="ep-011" data-ep="011"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-011"><span class="thumb"><img src="assets/e011.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">011</span><span class="ep-name">정승제 걸쭉한 쌀라면</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 4개 · 쿠팡 링크 4개</span><a class="shorts-link" href="https://youtube.com/shorts/MUVytYWyJh4" target="_blank" rel="noopener" aria-label="정승제 걸쭉한 쌀라면 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-011" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>2</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">라면 (1봉지, 면+분말수프)</p><span class="price">4,150원</span></div><p class="prod">농심 신라면 120g×5개입</p><p class="note">공통 — 004(얼큰 라면)·011(라면) 같은 링크 재사용 가능</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOitRu6668" target="_blank" rel="noopener" aria-label="라면 (1봉지, 면+분말수프) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">즉석밥 (반 공기, 약 100g)</p><span class="price">3,190원</span></div><p class="prod">오뚜기 밥 210g×3개입</p><p class="note">공통 — 004·011 재사용 / 면보다 먼저 넣어 끓임</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOiqxH9S1Y" target="_blank" rel="noopener" aria-label="즉석밥 (반 공기, 약 100g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>2</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">MSG (약간, 선택)</p><span class="price">2,300원</span></div><p class="prod">미원72g</p><p class="note">선택 · 검색어 &#39;미원&#39;도 가능(&#39;미원 250g&#39; 가격은 쿠팡 확인) / 선택</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOiibIJzBQ" target="_blank" rel="noopener" aria-label="MSG (약간, 선택) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">순후추 (톡톡)</p><span class="price">4,720원</span></div><p class="prod">오뚜기 순후추 50g</p><p class="note">공통 — 001·005·006·009·010·011 재사용(순후추) / 불 끄고 마무리</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOixeobfOK" target="_blank" rel="noopener" aria-label="순후추 (톡톡) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article>
+<article class="ep" id="ep-010" data-ep="010"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-010"><span class="thumb fallback" aria-hidden="true">010</span><span class="ep-text"><span class="ep-no">010</span><span class="ep-name">순두부 열라면</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 7개 · 쿠팡 링크 7개</span><span class="shorts-none">쇼츠 미공개</span></div><div class="ep-body" id="body-010" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>4</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">열라면 (1봉)</p><span class="price">3,750원</span></div><p class="prod">오뚜기 열라면 120g×5개입</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOi2NU1aLY" target="_blank" rel="noopener" aria-label="열라면 (1봉) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">순두부 (반 봉 170g)</p><span class="price">950원</span></div><p class="prod">곰곰 만능 순두부 350g</p><p class="note">반 봉(170g) 사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOiZLrKflY" target="_blank" rel="noopener" aria-label="순두부 (반 봉 170g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">달걀 (1개)</p><span class="price">7,470원</span></div><p class="prod">가농 1+등급 무항생제 금계란 XL(특란) 15구</p><p class="note">공통 — 003·004·006·007·010 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkq5J5e8G" target="_blank" rel="noopener" aria-label="달걀 (1개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">대파</p><span class="price">2,800원</span></div><p class="prod">흙대파 1kg(1단)</p><p class="note">공통 — 002·006·008·010 재사용</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOkB6OlLKm" target="_blank" rel="noopener" aria-label="대파 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>3</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">후추</p><span class="price">4,720원</span></div><p class="prod">오뚜기 순후추 50g</p><p class="note">공통 — 001·005·006·009·010·011 재사용(순후추)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOixeobfOK" target="_blank" rel="noopener" aria-label="후추 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">식용유 (약간)</p><span class="price">4,690원</span></div><p class="prod">해표 콩기름 식용유 900ml</p><p class="note">공통 — 002·010 재사용 / 파기름용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOksaMfVFk" target="_blank" rel="noopener" aria-label="식용유 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">고춧가루 (1큰술)</p><span class="price">8,890원</span></div><p class="prod">복이네먹거리 국산 고춧가루 반찬용 보통맛 250g</p><p class="note">공통 — 001·002·006·007·010 같은 링크 재사용 가능 / 불 끄고 넣기</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkuHSY85Y" target="_blank" rel="noopener" aria-label="고춧가루 (1큰술) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article>
+<article class="ep" id="ep-009" data-ep="009"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-009"><span class="thumb"><img src="assets/e009.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">009</span><span class="ep-name">한가인 원팬 토마토 치킨 카레</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 10개 · 쿠팡 링크 10개</span><a class="shorts-link" href="https://youtube.com/shorts/-SgNHEyVn4U" target="_blank" rel="noopener" aria-label="한가인 원팬 토마토 치킨 카레 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-009" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>6</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">닭다리살</p><span class="price">9,980원</span></div><p class="prod">하림 동물복지 인증 닭다리살(냉장) 500g</p><p class="note">한입 크기로 썰어 소금·후추 밑간</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOjyRc5rMq" target="_blank" rel="noopener" aria-label="닭다리살 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">양파</p><span class="price">3,600원</span></div><p class="prod">국내산 양파 1.5kg</p><p class="note">공통 — 001·002·004·005·008·009 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkxDsApMG" target="_blank" rel="noopener" aria-label="양파 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">파프리카</p><span class="price">3,440원</span></div><p class="prod">파프리카 2개입</p><p class="note">미니 파프리카 200g×2개 7,740원도 있음</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOjt9svNrU" target="_blank" rel="noopener" aria-label="파프리카 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">브로콜리</p><span class="price">2,290원</span></div><p class="prod">국내산 브로콜리 1개입</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOjmNSsH0u" target="_blank" rel="noopener" aria-label="브로콜리 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">버섯</p><span class="price">2,260원</span></div><p class="prod">친환경 미니 새송이버섯 200g×2개</p><p class="note">대본 표기 &#39;버섯(종류 미지정)&#39; — 새송이·느타리 등 기호껏 / 종류 미지정</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOji7oHP3s" target="_blank" rel="noopener" aria-label="버섯 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">방울토마토</p><span class="price">4,290원</span></div><p class="prod">방울토마토 500g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOjgnfxPAy" target="_blank" rel="noopener" aria-label="방울토마토 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>4</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">버터 (한 조각)</p><span class="price">4,730원</span></div><p class="prod">서울우유 아침에 버터 200g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOjdN37I3U" target="_blank" rel="noopener" aria-label="버터 (한 조각) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">고형 카레</p><span class="price">3,140원</span></div><p class="prod">오뚜기 백세카레 약간매운맛 100g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOi6a15u8G" target="_blank" rel="noopener" aria-label="고형 카레 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">소금 (약간)</p><span class="price">2,100원</span></div><p class="prod">해표 꽃소금 1kg</p><p class="note">공통 — 005·008·009 재사용 / 닭다리살 밑간</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkjyiZZPE" target="_blank" rel="noopener" aria-label="소금 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">후추 (약간)</p><span class="price">4,720원</span></div><p class="prod">오뚜기 순후추 50g</p><p class="note">공통 — 001·005·006·009·010·011 재사용(순후추) / 닭다리살 밑간</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOixeobfOK" target="_blank" rel="noopener" aria-label="후추 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article>
+<article class="ep" id="ep-008" data-ep="008"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-008"><span class="thumb"><img src="assets/e008.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">008</span><span class="ep-name">김풍 토마토당면탕</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 18개 · 쿠팡 링크 18개</span><a class="shorts-link" href="https://youtube.com/shorts/PFFKQXlw-uw" target="_blank" rel="noopener" aria-label="김풍 토마토당면탕 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-008" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>7</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">당면 (100g, 불림)</p><span class="price">4,500원</span></div><p class="prod">오뚜기옛날 자른당면 300g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOj3RcYP5E" target="_blank" rel="noopener" aria-label="당면 (100g, 불림) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">토마토 (2~3개, 곱게 갈기)</p><span class="price">4,390원</span></div><p class="prod">완숙 토마토 1kg</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOj2SFQepU" target="_blank" rel="noopener" aria-label="토마토 (2~3개, 곱게 갈기) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">살치살 (100g)</p><span class="price">21,410원</span></div><p class="prod">미국산 초이스 살치살 구이용(냉장) 300g</p><p class="note">소금·전분·물 코팅</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOj1xjPptc" target="_blank" rel="noopener" aria-label="살치살 (100g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">편육 (80g)</p><span class="price">21,340원</span></div><p class="prod">진지 주당맛집 편육(냉동) 200g×4봉</p><p class="note">200g 1봉 소용량 팩 가격은 쿠팡 확인</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOjYy8kWlM" target="_blank" rel="noopener" aria-label="편육 (80g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">양파 (1/2개)</p><span class="price">3,600원</span></div><p class="prod">국내산 양파 1.5kg</p><p class="note">공통 — 001·002·004·005·008·009 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkxDsApMG" target="_blank" rel="noopener" aria-label="양파 (1/2개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">대파 (1대)</p><span class="price">2,800원</span></div><p class="prod">흙대파 1kg(1단)</p><p class="note">공통 — 002·006·008·010 재사용</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOkB6OlLKm" target="_blank" rel="noopener" aria-label="대파 (1대) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">쪽파 (약간)</p><span class="price">2,900원</span></div><p class="prod">국내산 흙쪽파 500g</p><p class="note">공통 — 004·008 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOknGzgFl6" target="_blank" rel="noopener" aria-label="쪽파 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>11</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">다진 마늘 (1T)</p><span class="price">2,580원</span></div><p class="prod">남도 깐마늘 200g</p><p class="note">공통 — 001·002·005·006·008 재사용 · 깐마늘을 다져 사용(다진마늘 제품도 가능)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkABpKMge" target="_blank" rel="noopener" aria-label="다진 마늘 (1T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">소금 (약간)</p><span class="price">2,100원</span></div><p class="prod">해표 꽃소금 1kg</p><p class="note">공통 — 005·008·009 재사용 / 살치살 밑간</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkjyiZZPE" target="_blank" rel="noopener" aria-label="소금 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">전분 (1T)</p><span class="price">2,600원</span></div><p class="prod">농부의뜰 감자전분 500g</p><p class="note">공통 픽(013과 동일) — 008 &#39;전분&#39;으로 재사용 · 품절 시 &#39;농부의뜰 감자전분 1kg&#39; 3,000원 / 대본 표기 &quot;전분&quot;</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOjPkPMwGi" target="_blank" rel="noopener" aria-label="전분 (1T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">고추기름(풍추기름)</p><span class="price">6,790원</span></div><p class="prod">해여울 매운고추맛기름 350ml</p><p class="note">고추기름(풍추기름) 대용 / 대본 표기 &quot;고추기름(풍추기름)&quot;</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOjKeicvrE" target="_blank" rel="noopener" aria-label="고추기름(풍추기름) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">볶음짬뽕 수프 (0.5T)</p><span class="price">5,270원</span></div><p class="prod">청정원 직화짬뽕 분말</p><p class="note">볶음짬뽕 수프 대용 분말</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOjIH6BvC8" target="_blank" rel="noopener" aria-label="볶음짬뽕 수프 (0.5T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">맛술 (1T)</p><span class="price">2,580원</span></div><p class="prod">오뚜기 미향 발효 맛술 500ml</p><p class="note">공통 픽(013과 동일) — 같은 링크 재사용 가능 / 대본 &quot;맛술/식초/간장 각 1T&quot;</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOjDc9HiNM" target="_blank" rel="noopener" aria-label="맛술 (1T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">식초 (1T)</p><span class="price">2,850원</span></div><p class="prod">백설 사과식초 500ml</p><p class="note">공통 — 005·008 재사용 / 대본 &quot;맛술/식초/간장 각 1T&quot;</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkh572Q4O" target="_blank" rel="noopener" aria-label="식초 (1T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">간장 (1T)</p><span class="price">4,030원</span></div><p class="prod">샘표 진간장 금F3 500ml</p><p class="note">공통 — 001·002·005·008 같은 링크 재사용 가능 / 대본 &quot;맛술/식초/간장 각 1T&quot;</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkGaEY7SC" target="_blank" rel="noopener" aria-label="간장 (1T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">새우젓 (1t)</p><span class="price">6,080원</span></div><p class="prod">한숟갈 새우젓 200g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOjz0pVRtc" target="_blank" rel="noopener" aria-label="새우젓 (1t) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">레몬즙 (1T)</p><span class="price">5,200원</span></div><p class="prod">파이토메이드 NFC착즙 100% 유기농 레몬즙 500ml</p><p class="note">공통 — 003·008 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkoQUhLwW" target="_blank" rel="noopener" aria-label="레몬즙 (1T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">참기름 (약간)</p><span class="price">10,110원</span></div><p class="prod">오뚜기 고소한 참기름 320ml</p><p class="note">공통 — 002·006·008·012 재사용 · 가격 기준 12/9</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOhQxSBYHY" target="_blank" rel="noopener" aria-label="참기름 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article>
+<article class="ep" id="ep-007" data-ep="007"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-007"><span class="thumb"><img src="assets/e007.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">007</span><span class="ep-name">김설현 짜장라면</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 6개 · 쿠팡 링크 5개</span><a class="shorts-link" href="https://youtube.com/shorts/wau9R0xJJB0" target="_blank" rel="noopener" aria-label="김설현 짜장라면 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-007" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>3</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">기본 짜장라면 (1봉)</p><span class="price">5,300원</span></div><p class="prod">농심 짜파게티 140g×5개입</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkaDJy7Ea" target="_blank" rel="noopener" aria-label="기본 짜장라면 (1봉) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">매운 라면(너구리) (1봉)</p><span class="price">4,420원</span></div><p class="prod">농심 얼큰한 너구리 120g×5개입</p><p class="note">매운 수프는 반~2/3봉부터 조절(대본 팁) / 대본 표기 &quot;매운 라면(너구리)&quot;</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOj6SUEZWK" target="_blank" rel="noopener" aria-label="매운 라면(너구리) (1봉) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">계란(반숙 프라이) (1~2개)</p><span class="price">7,470원</span></div><p class="prod">가농 1+등급 무항생제 금계란 XL(특란) 15구</p><p class="note">공통 — 003·004·006·007·010 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkq5J5e8G" target="_blank" rel="noopener" aria-label="계란(반숙 프라이) (1~2개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>3</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">매운 닭 소스(불닭소스) (취향껏)</p><span class="price">2,980원</span></div><p class="prod">삼양 불닭소스 오리지널 200g</p><p class="note">선택 토핑(김설현 PICK) / 김설현 PICK</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOj5vw89EO" target="_blank" rel="noopener" aria-label="매운 닭 소스(불닭소스) (취향껏) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">고춧가루 (취향껏)</p><span class="price">8,890원</span></div><p class="prod">복이네먹거리 국산 고춧가루 반찬용 보통맛 250g</p><p class="note">공통 — 001·002·006·007·010 같은 링크 재사용 가능 / 차승원 PICK</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkuHSY85Y" target="_blank" rel="noopener" aria-label="고춧가루 (취향껏) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">올리브오일 (1봉, 라면 동봉)</p></div><p class="prod">라면 동봉 올리브오일 사용</p><p class="note">별도 구매 불필요(라면에 동봉) / 라면에 동봉된 오일</p><div class="item-foot"><span class="badge badge-none">라면 동봉 · 구매 불필요</span></div></li></ul></section></div></article>
+<article class="ep" id="ep-006" data-ep="006"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-006"><span class="thumb"><img src="assets/e006.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">006</span><span class="ep-name">전현무 계란김국</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 13개 · 쿠팡 링크 13개</span><a class="shorts-link" href="https://youtube.com/shorts/HhRLQGY5x08" target="_blank" rel="noopener" aria-label="전현무 계란김국 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-006" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>4</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">조미김(도시락김) (3~4봉지)</p><span class="price">9,500원</span></div><p class="prod">동원 양반 들기름 도시락김 5g×24개</p><p class="note">3~4봉 사용 · 소용량(5봉) 제품도 검색</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkf8bzm9c" target="_blank" rel="noopener" aria-label="조미김(도시락김) (3~4봉지) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">계란 (3개)</p><span class="price">7,470원</span></div><p class="prod">가농 1+등급 무항생제 금계란 XL(특란) 15구</p><p class="note">공통 — 003·004·006·007·010 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkq5J5e8G" target="_blank" rel="noopener" aria-label="계란 (3개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">대파 (1/3대)</p><span class="price">2,800원</span></div><p class="prod">흙대파 1kg(1단)</p><p class="note">공통 — 002·006·008·010 재사용</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOkB6OlLKm" target="_blank" rel="noopener" aria-label="대파 (1/3대) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">청양고추 (1개)</p><span class="price">3,420원</span></div><p class="prod">국내산 친환경 청양고추 100g</p><p class="note">공통 — 001(고추)·006 재사용</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOkDN5RKKG" target="_blank" rel="noopener" aria-label="청양고추 (1개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>9</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">코인육수 (1~2알, 선택)</p><span class="price">5,700원</span></div><p class="prod">대령숙수 프리미엄 비밀 코인육수 20개입 80g</p><p class="note">선택 재료 — 없으면 생략 가능 / 물 800ml에 사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkerUjnUW" target="_blank" rel="noopener" aria-label="코인육수 (1~2알, 선택) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">다진 마늘 (1T)</p><span class="price">2,580원</span></div><p class="prod">남도 깐마늘 200g</p><p class="note">공통 — 001·002·005·006·008 재사용 · 깐마늘을 다져 사용(다진마늘 제품도 가능)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkABpKMge" target="_blank" rel="noopener" aria-label="다진 마늘 (1T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">고춧가루 (1T)</p><span class="price">8,890원</span></div><p class="prod">복이네먹거리 국산 고춧가루 반찬용 보통맛 250g</p><p class="note">공통 — 001·002·006·007·010 같은 링크 재사용 가능</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkuHSY85Y" target="_blank" rel="noopener" aria-label="고춧가루 (1T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">국간장 (1T)</p><span class="price">7,030원(2개 기준)</span></div><p class="prod">샘표 국간장 500ml</p><p class="note">공통 — 005·006 재사용 · 1개 팩 가격은 쿠팡 확인</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkmvwPbci" target="_blank" rel="noopener" aria-label="국간장 (1T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">참치액 (1T)</p><span class="price">4,450원</span></div><p class="prod">사조 참치액 500g</p><p class="note">참치액 또는 멸치액젓 1T 중 1개만 / 참치액 또는 멸치액젓 중 1개</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkdh888Iu" target="_blank" rel="noopener" aria-label="참치액 (1T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">멸치액젓 (1T, 참치액 대체)</p><span class="price">8,900원</span></div><p class="prod">제철진미 제주 멸치액젓 500ml</p><p class="note">국간장·참치액 대체용 — 005·006 재사용 / 참치액 대신 사용 가능</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkkDdGvNQ" target="_blank" rel="noopener" aria-label="멸치액젓 (1T, 참치액 대체) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">후추 (약간)</p><span class="price">4,720원</span></div><p class="prod">오뚜기 순후추 50g</p><p class="note">공통 — 001·005·006·009·010·011 재사용(순후추)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOixeobfOK" target="_blank" rel="noopener" aria-label="후추 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">참기름 (0.5T)</p><span class="price">10,110원</span></div><p class="prod">오뚜기 고소한 참기름 320ml</p><p class="note">공통 — 002·006·008·012 재사용 · 가격 기준 12/9</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOhQxSBYHY" target="_blank" rel="noopener" aria-label="참기름 (0.5T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">떡국떡 (선택)</p><span class="price">2,500원</span></div><p class="prod">풀무원 쌀 떡국떡 500g</p><p class="note">선택 — 넣으면 든든한 한 끼(대본 팁) / 선택 — 넣으면 한 끼(대본 팁)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkbSd5VeK" target="_blank" rel="noopener" aria-label="떡국떡 (선택) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article>
+<article class="ep" id="ep-005" data-ep="005"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-005"><span class="thumb"><img src="assets/e005.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">005</span><span class="ep-name">밀푀유 나베</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 19개 · 쿠팡 링크 19개</span><a class="shorts-link" href="https://youtube.com/shorts/BN02-AH6U-A" target="_blank" rel="noopener" aria-label="밀푀유 나베 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-005" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>8</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">알배기 배추 (1통)</p><span class="price">2,680원</span></div><p class="prod">국내산 알배기배추 800g 1개</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOmoOhzW6m" target="_blank" rel="noopener" aria-label="알배기 배추 (1통) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">깻잎 (20장)</p><span class="price">1,940원</span></div><p class="prod">GAP 깻잎 30g 1팩</p><p class="note">20장 필요 → 2팩 구매(총 3,880원) · 30장 묶음 상품도 있음</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOmiHk5iYm" target="_blank" rel="noopener" aria-label="깻잎 (20장) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">소고기 차돌박이/불고기용 (250~300g)</p><span class="price">26,430원</span></div><p class="prod">설성목장 무항생제 1등급 한우 차돌박이 구이용(냉동) 300g</p><p class="note">불고기용 소고기로 대체 가능</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOmrgjXJ1w" target="_blank" rel="noopener" aria-label="소고기 차돌박이/불고기용 (250~300g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">숙주 (150~200g)</p><span class="price">1,190원</span></div><p class="prod">곰곰 아삭한 숙주나물 300g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOmr596Vvo" target="_blank" rel="noopener" aria-label="숙주 (150~200g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">표고버섯 (2~3개)</p><span class="price">3,480원</span></div><p class="prod">생 표고버섯 200g</p><p class="note">생 표고</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOms2dM8Y0" target="_blank" rel="noopener" aria-label="표고버섯 (2~3개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">팽이버섯 (1/2봉)</p><span class="price">680원</span></div><p class="prod">친환경 국내산 팽이버섯 150g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOmtIX7Oto" target="_blank" rel="noopener" aria-label="팽이버섯 (1/2봉) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">양파 (1/2개)</p><span class="price">3,600원</span></div><p class="prod">국내산 양파 1.5kg</p><p class="note">공통 — 001·002·004·005·008·009 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkxDsApMG" target="_blank" rel="noopener" aria-label="양파 (1/2개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">홍고추 (약간)</p><span class="price">2,410원</span></div><p class="prod">못생겨도 맛있는 홍고추 100g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOm4DLhuzQ" target="_blank" rel="noopener" aria-label="홍고추 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>11</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">다시마 (10g)</p><span class="price">3,700원</span></div><p class="prod">무결점 해풍맞은 완도다시마 100g</p><p class="note">끓기 시작 5분 후 건져내기(대본 팁) / 육수용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOm5uzKyES" target="_blank" rel="noopener" aria-label="다시마 (10g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">건표고 (3개)</p><span class="price">5,920원</span></div><p class="prod">공감한입 건표고버섯 100g</p><p class="note">육수용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOm6f8PU5I" target="_blank" rel="noopener" aria-label="건표고 (3개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">국간장 (1~2T)</p><span class="price">7,030원(2개 기준)</span></div><p class="prod">샘표 국간장 500ml</p><p class="note">공통 — 005·006 재사용 · 1개 팩 가격은 쿠팡 확인 / 육수 간</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkmvwPbci" target="_blank" rel="noopener" aria-label="국간장 (1~2T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">멸치액젓 (2T, 국간장 대체)</p><span class="price">8,900원</span></div><p class="prod">제철진미 제주 멸치액젓 500ml</p><p class="note">국간장·참치액 대체용 — 005·006 재사용 / 국간장 대신 사용 가능</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkkDdGvNQ" target="_blank" rel="noopener" aria-label="멸치액젓 (2T, 국간장 대체) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">다진 마늘 (0.5T)</p><span class="price">2,580원</span></div><p class="prod">남도 깐마늘 200g</p><p class="note">공통 — 001·002·005·006·008 재사용 · 깐마늘을 다져 사용(다진마늘 제품도 가능) / 육수용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkABpKMge" target="_blank" rel="noopener" aria-label="다진 마늘 (0.5T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">소금 (약간)</p><span class="price">2,100원</span></div><p class="prod">해표 꽃소금 1kg</p><p class="note">공통 — 005·008·009 재사용 / 간 조절</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkjyiZZPE" target="_blank" rel="noopener" aria-label="소금 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">후추 (약간)</p><span class="price">4,720원</span></div><p class="prod">오뚜기 순후추 50g</p><p class="note">공통 — 001·005·006·009·010·011 재사용(순후추) / 간 조절</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOixeobfOK" target="_blank" rel="noopener" aria-label="후추 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">진간장 (2T)</p><span class="price">4,030원</span></div><p class="prod">샘표 진간장 금F3 500ml</p><p class="note">공통 — 001·002·005·008 같은 링크 재사용 가능 / 유자간장 찍먹 소스</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkGaEY7SC" target="_blank" rel="noopener" aria-label="진간장 (2T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">식초 (2T)</p><span class="price">2,850원</span></div><p class="prod">백설 사과식초 500ml</p><p class="note">공통 — 005·008 재사용 / 유자간장 찍먹 소스</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkh572Q4O" target="_blank" rel="noopener" aria-label="식초 (2T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">유자청 (1~2T)</p><span class="price">14,000원</span></div><p class="prod">몬더스 담은 유자차 500g</p><p class="note">유자청 대용(유자차) · 유자청 500ml(18,000원) 제품도 있음 / 유자간장 찍먹 소스</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOnbmr5jIy" target="_blank" rel="noopener" aria-label="유자청 (1~2T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">연겨자 (0.5T)</p><span class="price">3,590원</span></div><p class="prod">오뚜기 연겨자 100g</p><p class="note">유자간장 찍먹 소스</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOnccyktWK" target="_blank" rel="noopener" aria-label="연겨자 (0.5T) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article>
+<article class="ep" id="ep-004" data-ep="004"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-004"><span class="thumb"><img src="assets/e004.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">004</span><span class="ep-name">젼언니 쪽파라면</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 7개 · 쿠팡 링크 7개</span><a class="shorts-link" href="https://youtube.com/shorts/q-wwwkjyBMU" target="_blank" rel="noopener" aria-label="젼언니 쪽파라면 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-004" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>4</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">얼큰 라면(신라면 기준) (1봉지)</p><span class="price">4,150원</span></div><p class="prod">농심 신라면 120g×5개입</p><p class="note">공통 — 004(얼큰 라면)·011(라면) 같은 링크 재사용 가능 / 대본 표기 &quot;얼큰 라면(신라면 기준)&quot;</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOitRu6668" target="_blank" rel="noopener" aria-label="얼큰 라면(신라면 기준) (1봉지) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">양파 (1/2개, 크게 썰기)</p><span class="price">3,600원</span></div><p class="prod">국내산 양파 1.5kg</p><p class="note">공통 — 001·002·004·005·008·009 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkxDsApMG" target="_blank" rel="noopener" aria-label="양파 (1/2개, 크게 썰기) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">계란 (2개)</p><span class="price">7,470원</span></div><p class="prod">가농 1+등급 무항생제 금계란 XL(특란) 15구</p><p class="note">공통 — 003·004·006·007·010 재사용 / 1개는 풀고 1개는 통째로 반숙</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkq5J5e8G" target="_blank" rel="noopener" aria-label="계란 (2개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">쪽파 (1줌 80~100g, 자르지 않고 통째로)</p><span class="price">2,900원</span></div><p class="prod">국내산 흙쪽파 500g</p><p class="note">공통 — 004·008 재사용 / 씻어서 뿌리만 다듬기</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOknGzgFl6" target="_blank" rel="noopener" aria-label="쪽파 (1줌 80~100g, 자르지 않고 통째로) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>3</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">라면 분말·건더기 스프 (2개)</p><span class="price">4,150원(5개입)</span></div><p class="prod">얼큰 라면 1봉 추가 구매(스프 1개 확보)</p><p class="note">라면 1봉에 스프 1개 동봉 → 스프 2개 필요 시 라면 1봉 추가 또는 스프 별도 구매 / 라면 1봉에 스프 1개 포함</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOnyf87YwC" target="_blank" rel="noopener" aria-label="라면 분말·건더기 스프 (2개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">밥 (0.5~1공기, 마무리용)</p><span class="price">3,190원</span></div><p class="prod">오뚜기 밥 210g×3개입</p><p class="note">공통 — 004·011 재사용 / 남은 국물에 마무리</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOiqxH9S1Y" target="_blank" rel="noopener" aria-label="밥 (0.5~1공기, 마무리용) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">김치 국물 (약간, 선택)</p><span class="price">5,990원</span></div><p class="prod">천년의반찬 실비 배추김치 1kg</p><p class="note">선택 재료(김치 국물 약간) — 집에 있는 김치 사용 가능 / 선택</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOmfq2tWrA" target="_blank" rel="noopener" aria-label="김치 국물 (약간, 선택) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article>
+<article class="ep" id="ep-003" data-ep="003"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-003"><span class="thumb"><img src="assets/e003.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">003</span><span class="ep-name">딸기 머랭롤</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 7개 · 쿠팡 링크 7개</span><a class="shorts-link" href="https://youtube.com/shorts/e3X52OzfgO8" target="_blank" rel="noopener" aria-label="딸기 머랭롤 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-003" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>4</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">달걀흰자 (170g)</p><span class="price">7,470원</span></div><p class="prod">가농 1+등급 무항생제 금계란 XL(특란) 15구</p><p class="note">공통 — 003·004·006·007·010 재사용 / 흰자 170g = 계란 약 5개분</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkq5J5e8G" target="_blank" rel="noopener" aria-label="달걀흰자 (170g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">생딸기 (200g)</p><span class="price">9,340원</span></div><p class="prod">스마트팜 설향 딸기 500g</p><p class="note">곰곰 국내산 딸기 500g 12,570원도 있음 · 시즌 가격 변동 큼</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOndQSrg4G" target="_blank" rel="noopener" aria-label="생딸기 (200g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">생크림 (200g)</p><span class="price">6,820원</span></div><p class="prod">서울우유 생크림 500ml</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOnnh3Zrae" target="_blank" rel="noopener" aria-label="생크림 (200g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">크림치즈 (50g)</p><span class="price">3,890원</span></div><p class="prod">ENTREPINARES 크림치즈 오리지널 200g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOnoRyiiuO" target="_blank" rel="noopener" aria-label="크림치즈 (50g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>3</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">설탕 (210g + 15g)</p><span class="price">3,880원</span></div><p class="prod">백설 하얀설탕 1kg</p><p class="note">공통 픽(013과 동일) — 같은 링크 재사용 가능 / 머랭용 210g + 크림용 15g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkH36LAOq" target="_blank" rel="noopener" aria-label="설탕 (210g + 15g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">레몬즙 (5g)</p><span class="price">5,200원</span></div><p class="prod">파이토메이드 NFC착즙 100% 유기농 레몬즙 500ml</p><p class="note">공통 — 003·008 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkoQUhLwW" target="_blank" rel="noopener" aria-label="레몬즙 (5g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">옥수수전분 (14g)</p><span class="price">2,830원</span></div><p class="prod">배대감 옥수수전분 350g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOnsHbJhmK" target="_blank" rel="noopener" aria-label="옥수수전분 (14g) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article>
+<article class="ep" id="ep-002" data-ep="002"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-002"><span class="thumb"><img src="assets/e002.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">002</span><span class="ep-name">두부조림</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 13개 · 쿠팡 링크 13개</span><a class="shorts-link" href="https://youtube.com/shorts/ohY0x7uixwk" target="_blank" rel="noopener" aria-label="두부조림 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-002" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>5</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">두부 (1모)</p><span class="price">1,990원</span></div><p class="prod">곰곰 100% 국산콩 두부 300g</p><p class="note">1모=300g 기준</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOnwbI3BYW" target="_blank" rel="noopener" aria-label="두부 (1모) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">양파 (1/2개)</p><span class="price">3,600원</span></div><p class="prod">국내산 양파 1.5kg</p><p class="note">공통 — 001·002·004·005·008·009 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkxDsApMG" target="_blank" rel="noopener" aria-label="양파 (1/2개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">대파 (1/2대)</p><span class="price">2,800원</span></div><p class="prod">흙대파 1kg(1단)</p><p class="note">공통 — 002·006·008·010 재사용</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOkB6OlLKm" target="_blank" rel="noopener" aria-label="대파 (1/2대) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">식용유 (1/2큰술)</p><span class="price">4,690원</span></div><p class="prod">해표 콩기름 식용유 900ml</p><p class="note">공통 — 002·010 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOksaMfVFk" target="_blank" rel="noopener" aria-label="식용유 (1/2큰술) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">들기름 (1큰술)</p><span class="price">9,250원</span></div><p class="prod">오뚜기 향긋한 들기름 320ml</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOnufwbiWi" target="_blank" rel="noopener" aria-label="들기름 (1큰술) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>8</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">진간장 (4큰술)</p><span class="price">4,030원</span></div><p class="prod">샘표 진간장 금F3 500ml</p><p class="note">공통 — 001·002·005·008 같은 링크 재사용 가능</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkGaEY7SC" target="_blank" rel="noopener" aria-label="진간장 (4큰술) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">고춧가루 (2큰술)</p><span class="price">8,890원</span></div><p class="prod">복이네먹거리 국산 고춧가루 반찬용 보통맛 250g</p><p class="note">공통 — 001·002·006·007·010 같은 링크 재사용 가능</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkuHSY85Y" target="_blank" rel="noopener" aria-label="고춧가루 (2큰술) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">굴소스 (1/2큰술)</p><span class="price">2,890원</span></div><p class="prod">이금기 팬더 굴소스 255g</p><p class="note">굴소스 없으면 생략 가능(대본 팁)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOnvcNPp6q" target="_blank" rel="noopener" aria-label="굴소스 (1/2큰술) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">다진 마늘 (1큰술)</p><span class="price">2,580원</span></div><p class="prod">남도 깐마늘 200g</p><p class="note">공통 — 001·002·005·006·008 재사용 · 깐마늘을 다져 사용(다진마늘 제품도 가능)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkABpKMge" target="_blank" rel="noopener" aria-label="다진 마늘 (1큰술) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">설탕 (1큰술)</p><span class="price">3,880원</span></div><p class="prod">백설 하얀설탕 1kg</p><p class="note">공통 픽(013과 동일) — 같은 링크 재사용 가능</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkH36LAOq" target="_blank" rel="noopener" aria-label="설탕 (1큰술) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">참기름 (1큰술)</p><span class="price">10,110원</span></div><p class="prod">오뚜기 고소한 참기름 320ml</p><p class="note">공통 — 002·006·008·012 재사용 · 가격 기준 12/9</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOhQxSBYHY" target="_blank" rel="noopener" aria-label="참기름 (1큰술) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">통깨 (1큰술)</p><span class="price">3,920원</span></div><p class="prod">오뚜기옛날 볶음 참깨 100g</p><p class="note">공통 — 002·012 재사용(통깨=볶음참깨)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOhkz5sDxA" target="_blank" rel="noopener" aria-label="통깨 (1큰술) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">청양고추 (1개, 선택)</p><span class="price">3,420원</span></div><p class="prod">국내산 친환경 청양고추 100g</p><p class="note">공통 — 001(고추)·006 재사용 / 선택 — 매콤하면 추가(대본 팁)</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOkDN5RKKG" target="_blank" rel="noopener" aria-label="청양고추 (1개, 선택) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article>
+<article class="ep" id="ep-001" data-ep="001"><h2 class="ep-h"><button class="ep-head" type="button" aria-expanded="false" aria-controls="body-001"><span class="thumb"><img src="assets/e001.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ep-text"><span class="ep-no">001</span><span class="ep-name">기사식당st 제육볶음</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></button></h2><div class="ep-subbar"><span class="ep-meta">재료 13개 · 쿠팡 링크 13개</span><a class="shorts-link" href="https://youtube.com/shorts/lDU6j3Gh_lI" target="_blank" rel="noopener" aria-label="기사식당st 제육볶음 쇼츠 영상 보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>쇼츠 영상 보기</a></div><div class="ep-body" id="body-001" hidden><section class="group" data-group="main"><h3 class="group-title">주재료 <span class="group-count" data-count>6</span></h3><ul class="items"><li class="item" data-cat="main"><div class="item-top"><p class="ing">돼지고기 앞다리살 (1근)</p><span class="price">7,950원</span></div><p class="prod">한돈 앞다리살 불고기용(냉장) 500g</p><p class="note">1근=600g → 500g 1팩 + 소량 추가 또는 기호껏 조절</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkJQ3KvhQ" target="_blank" rel="noopener" aria-label="돼지고기 앞다리살 (1근) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">양파 (1개)</p><span class="price">3,600원</span></div><p class="prod">국내산 양파 1.5kg</p><p class="note">공통 — 001·002·004·005·008·009 재사용</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkxDsApMG" target="_blank" rel="noopener" aria-label="양파 (1개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">당근 (1/3개)</p><span class="price">4,280원</span></div><p class="prod">국내산 흙당근 1kg</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkyVEYxno" target="_blank" rel="noopener" aria-label="당근 (1/3개) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">다진 마늘 (1스푼)</p><span class="price">2,580원</span></div><p class="prod">남도 깐마늘 200g</p><p class="note">공통 — 001·002·005·006·008 재사용 · 깐마늘을 다져 사용(다진마늘 제품도 가능)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkABpKMge" target="_blank" rel="noopener" aria-label="다진 마늘 (1스푼) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">대파/파 (약간)</p><span class="price">2,800원</span></div><p class="prod">흙대파 1kg(1단)</p><p class="note">공통 — 002·006·008·010 재사용 / 대본 표기 &quot;파&quot;</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOkB6OlLKm" target="_blank" rel="noopener" aria-label="대파/파 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="main"><div class="item-top"><p class="ing">청양고추/고추 (기호껏)</p><span class="price">3,420원</span></div><p class="prod">국내산 친환경 청양고추 100g</p><p class="note">공통 — 001(고추)·006 재사용 / 대본 표기 &quot;고추 기호껏&quot;</p><div class="item-foot"><span class="badge badge-fresh">로켓프레시</span><a class="cta" href="https://link.coupang.com/a/jOkDN5RKKG" target="_blank" rel="noopener" aria-label="청양고추/고추 (기호껏) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section><section class="group" data-group="side"><h3 class="group-title">양념·부재료 <span class="group-count" data-count>7</span></h3><ul class="items"><li class="item" data-cat="side"><div class="item-top"><p class="ing">진간장 (2스푼)</p><span class="price">4,030원</span></div><p class="prod">샘표 진간장 금F3 500ml</p><p class="note">공통 — 001·002·005·008 같은 링크 재사용 가능</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkGaEY7SC" target="_blank" rel="noopener" aria-label="진간장 (2스푼) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">물엿 (1스푼)</p><span class="price">2,410원</span></div><p class="prod">백설 물엿 700g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkG54uYZF" target="_blank" rel="noopener" aria-label="물엿 (1스푼) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">매실액 (2스푼)</p><span class="price">5,510원</span></div><p class="prod">곰곰 매실청 500g</p><p class="note">공통 — 001(매실액)·012(매실청) 같은 링크 재사용 가능 / 대본 표기 &quot;매실액&quot;</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOhXocb216" target="_blank" rel="noopener" aria-label="매실액 (2스푼) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">설탕 (2/3스푼, 매실액 대체)</p><span class="price">3,880원</span></div><p class="prod">백설 하얀설탕 1kg</p><p class="note">공통 픽(013과 동일) — 같은 링크 재사용 가능 / 매실액 없을 때 대체(대본 팁)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkH36LAOq" target="_blank" rel="noopener" aria-label="설탕 (2/3스푼, 매실액 대체) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">고추장 (크게 1스푼)</p><span class="price">6,370원</span></div><p class="prod">해찬들 100% 태양초 우리쌀 고추장 500g</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkvRevEiG" target="_blank" rel="noopener" aria-label="고추장 (크게 1스푼) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">고춧가루 (2스푼)</p><span class="price">8,890원</span></div><p class="prod">복이네먹거리 국산 고춧가루 반찬용 보통맛 250g</p><p class="note">공통 — 001·002·006·007·010 같은 링크 재사용 가능</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOkuHSY85Y" target="_blank" rel="noopener" aria-label="고춧가루 (2스푼) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li><li class="item" data-cat="side"><div class="item-top"><p class="ing">후추 (약간)</p><span class="price">4,720원</span></div><p class="prod">오뚜기 순후추 50g</p><p class="note">공통 — 001·005·006·009·010·011 재사용(순후추)</p><div class="item-foot"><span class="badge badge-rocket">로켓배송</span><a class="cta" href="https://link.coupang.com/a/jOixeobfOK" target="_blank" rel="noopener" aria-label="후추 (약간) 쿠팡 보러가기">쿠팡 보러가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></li></ul></section></div></article></main>
+    <div id="empty" class="empty" hidden>
+      <h2>딱 맞는 재료가 없어요</h2>
+      <p id="emptyMsg"></p>
+      <button id="emptyClear" class="btn" type="button">검색어 지우기</button>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>내일 뭐 먹지? 재료 모음</strong> · 가격과 배송 표기는 2026-12-27 조회 기준이라 실제 쿠팡 가격과 다를 수 있어요. 결제 전에 쿠팡에서 꼭 확인해 주세요.</p>
+    <p>쿠팡 파트너스 링크를 통해 구매하시면 이 채널에 일정 수수료가 지급됩니다. 구매 가격은 그대로예요.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var listEl = document.getElementById('list');
+  var emptyEl = document.getElementById('empty');
+  var emptyMsgEl = document.getElementById('emptyMsg');
+  var emptyClearEl = document.getElementById('emptyClear');
+  var resultEl = document.getElementById('result');
+  var jumpEl = document.getElementById('jumpChips');
+  var qEl = document.getElementById('q');
+  var clearEl = document.getElementById('clear');
+  var sortEl = document.getElementById('sort');
+  var toggleAllEl = document.getElementById('toggleAll');
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var cardMap = {};
+  var chipMap = {};
+  var EPS = [];
+
+  Array.prototype.slice.call(jumpEl.querySelectorAll('.jump-chip')).forEach(function (chip) {
+    chipMap[chip.dataset.ep] = chip;
+  });
+
+  Array.prototype.slice.call(listEl.querySelectorAll('.ep')).forEach(function (art) {
+    var ep = art.dataset.ep;
+    var rows = [];
+    Array.prototype.slice.call(art.querySelectorAll('.item')).forEach(function (li) {
+      var ing = li.querySelector('.ing');
+      var prod = li.querySelector('.prod');
+      rows.push({
+        data: { cat: li.dataset.cat, ing: ing.textContent, prod: prod.textContent, link: !!li.querySelector('.cta') },
+        li: li, ing: ing, prod: prod
+      });
+    });
+    var groups = {};
+    Array.prototype.slice.call(art.querySelectorAll('.group')).forEach(function (g) {
+      groups[g.dataset.group] = { sec: g, count: g.querySelector('[data-count]') };
+    });
+    var name = art.querySelector('.ep-name');
+    cardMap[ep] = {
+      ep: ep, menu: name.textContent, art: art,
+      head: art.querySelector('.ep-head'), body: art.querySelector('.ep-body'),
+      name: name, meta: art.querySelector('.ep-meta'),
+      rows: rows, groups: groups
+    };
+    EPS.push(ep);
+  });
+
+  var state = { q: '', sort: 'desc', filter: 'all', open: new Set(['012']), forceClosed: new Set() };
+
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, ''); }
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function highlight(text, q) {
+    var out = esc(text);
+    var chars = q.replace(/\s+/g, '').split('');
+    if (!chars.length) return out;
+    var re = new RegExp(chars.map(escRe).join('\\s*'), 'gi');
+    return out.replace(re, function (m) { return '<mark>' + m + '</mark>'; });
+  }
+  function setMark(el, text, nq) {
+    if (nq) {
+      el.innerHTML = highlight(text, state.q.trim());
+      el.dataset.marked = '1';
+    } else if (el.dataset.marked === '1') {
+      el.textContent = text;
+      el.dataset.marked = '0';
+    }
+  }
+  function reorder(container, nodes) {
+    var cur = Array.prototype.slice.call(container.children);
+    if (cur.length === nodes.length && nodes.every(function (n, i) { return cur[i] === n; })) return;
+    nodes.forEach(function (n) { container.appendChild(n); });
+  }
+
+  function refresh() {
+    var qTrim = state.q.trim();
+    var nq = norm(qTrim);
+    var desc = state.sort === 'desc';
+    var order = EPS.slice().sort(function (a, b) {
+      return desc ? b.localeCompare(a) : a.localeCompare(b);
+    });
+    reorder(listEl, order.map(function (ep) { return cardMap[ep].art; }));
+    reorder(jumpEl, order.map(function (ep) { return chipMap[ep]; }));
+
+    var visEps = 0, visRows = 0, visLinks = 0;
+    var allOpen = true;
+
+    EPS.forEach(function (ep) {
+      var c = cardMap[ep];
+      var chip = chipMap[ep];
+      var menuMatch = nq ? norm(c.menu).indexOf(nq) !== -1 : false;
+      var mainC = 0, sideC = 0, epRows = 0, epLinks = 0;
+
+      c.rows.forEach(function (r) {
+        var filterOk = state.filter === 'all' || r.data.cat === 'main';
+        var qOk = !nq || menuMatch || norm(r.data.ing + ' ' + r.data.prod).indexOf(nq) !== -1;
+        var show = filterOk && qOk;
+        r.li.hidden = !show;
+        if (show) {
+          epRows++;
+          if (r.data.link) epLinks++;
+          if (r.data.cat === 'main') mainC++; else sideC++;
+        }
+        setMark(r.ing, r.data.ing, show ? nq : '');
+        setMark(r.prod, r.data.prod, show ? nq : '');
+      });
+
+      ['main', 'side'].forEach(function (k) {
+        var g = c.groups[k];
+        if (!g) return;
+        var cnt = k === 'main' ? mainC : sideC;
+        g.sec.hidden = cnt === 0;
+        g.count.textContent = cnt;
+      });
+
+      var visible = epRows > 0;
+      c.art.hidden = !visible;
+      chip.hidden = !visible;
+
+      if (visible) {
+        visEps++; visRows += epRows; visLinks += epLinks;
+        c.meta.textContent = (state.filter === 'main' ? '주재료 ' : '재료 ') + epRows + '개 · ' +
+          (epLinks ? '쿠팡 링크 ' + epLinks + '개' : '쿠팡 링크 없음');
+
+        var isOpen = nq ? !state.forceClosed.has(ep) : state.open.has(ep);
+        c.body.hidden = !isOpen;
+        c.head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        c.art.classList.toggle('open', isOpen);
+        chip.classList.toggle('on', isOpen);
+        chip.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
+        if (!nq && !isOpen) allOpen = false;
+        setMark(c.name, c.menu, nq);
+      } else {
+        c.body.hidden = true;
+        c.head.setAttribute('aria-expanded', 'false');
+        c.art.classList.remove('open');
+        chip.classList.remove('on');
+        chip.setAttribute('aria-pressed', 'false');
+      }
+    });
+
+    if (visEps === 0) {
+      emptyEl.hidden = false;
+      emptyMsgEl.textContent = '‘' + qTrim + '’에 맞는 재료를 찾지 못했어요. 다른 재료 이름으로 검색해 보세요.' +
+        (state.filter === 'main' ? ' ‘주재료만’ 필터를 끄면 더 많이 나와요.' : '');
+      emptyClearEl.hidden = !qTrim;
+    } else {
+      emptyEl.hidden = true;
+    }
+
+    if (nq) {
+      resultEl.textContent = '‘' + qTrim + '’ 검색 결과 · ' + visEps + '편 · 재료 ' + visRows + '개';
+    } else {
+      resultEl.textContent = visEps + '편 · ' + (state.filter === 'main' ? '주재료 ' : '재료 ') + visRows + '개 · 쿠팡 링크 ' + visLinks + '개';
+    }
+
+    clearEl.hidden = !state.q;
+    toggleAllEl.hidden = !!nq;
+    if (!nq) toggleAllEl.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+  }
+
+  function clearQuery() {
+    qEl.value = '';
+    state.q = '';
+    state.forceClosed.clear();
+    refresh();
+  }
+
+  qEl.addEventListener('input', function () {
+    state.q = qEl.value;
+    state.forceClosed.clear();
+    refresh();
+  });
+  qEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && state.q) { e.preventDefault(); clearQuery(); }
+  });
+  clearEl.addEventListener('click', function () { clearQuery(); qEl.focus(); });
+  emptyClearEl.addEventListener('click', function () {
+    clearQuery();
+    if (state.filter === 'main') setFilter('all');
+    qEl.focus();
+  });
+
+  sortEl.addEventListener('change', function () { state.sort = sortEl.value; refresh(); });
+
+  function setFilter(f) {
+    state.filter = f;
+    filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === f ? 'true' : 'false'); });
+    refresh();
+  }
+  filterBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setFilter(b.dataset.filter); });
+  });
+
+  listEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.ep-head') : null;
+    if (!btn) return;
+    var ep = btn.closest('.ep').dataset.ep;
+    if (state.q.trim()) {
+      if (state.forceClosed.has(ep)) state.forceClosed.delete(ep); else state.forceClosed.add(ep);
+    } else {
+      if (state.open.has(ep)) state.open.delete(ep); else state.open.add(ep);
+    }
+    refresh();
+  });
+
+  toggleAllEl.addEventListener('click', function () {
+    var vis = EPS.filter(function (ep) { return !cardMap[ep].art.hidden; });
+    var allOpen = vis.every(function (ep) { return state.open.has(ep); });
+    if (allOpen) vis.forEach(function (ep) { state.open.delete(ep); });
+    else vis.forEach(function (ep) { state.open.add(ep); });
+    refresh();
+  });
+
+  jumpEl.addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('.jump-chip') : null;
+    if (!chip) return;
+    var ep = chip.dataset.ep;
+    if (state.q) { qEl.value = ''; state.q = ''; state.forceClosed.clear(); }
+    state.open = new Set([ep]);
+    refresh();
+    var card = document.getElementById('ep-' + ep);
+    if (card && card.scrollIntoView) {
+      card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+    var head = card ? card.querySelector('.ep-head') : null;
+    if (head) head.focus({ preventScroll: true });
+  });
+
+  refresh();
+})();
+
+</script>
+</body>
+</html>
