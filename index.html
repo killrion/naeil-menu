@@ -816,5 +816,23 @@
 })();
 
 </script>
+<script data-goatcounter="https://naeilmenu.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="coupang.com/a/"]') : null;
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var ep = a.closest('.ep');
+    var ing = a.closest('.item') && a.closest('.item').querySelector('.ing');
+    if (!ep || !ing) return;
+    var name = ing.textContent.trim().replace(/\s+/g, ' ').replace(/\//g, '·');
+    window.goatcounter.count({
+      path: 'click/coupang/' + ep.dataset.ep + '/' + name,
+      event: true
+    });
+  }, true);
+})();
+</script>
 </body>
 </html>
