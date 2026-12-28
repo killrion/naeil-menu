@@ -424,6 +424,17 @@
   footer p { margin: 0; }
   footer strong { color: var(--ink); font-weight: 800; }
 
+  /* 좁은 휴대폰(360px+): 52px 이모지 배지를 그대로 두면서도 배송 배지와 쿠팡 버튼이 한 줄에 머물도록 여백만 살짝 줄임 */
+  @media (max-width: 430px) {
+    body { padding-left: 12px; padding-right: 12px; }
+    .ep-body { padding-left: 10px; padding-right: 10px; }
+    .item { padding: 10px; column-gap: 10px; }
+    .item-foot { gap: 8px; }
+    .badge { padding: 5px 9px; font-size: 12px; }
+    .cta { font-size: 14px; padding: 0 10px 0 12px; gap: 4px; }
+    .cta svg { width: 15px; height: 15px; }
+  }
+
   @media (min-width: 920px) {
     .layout { grid-template-columns: 352px minmax(0, 1fr); column-gap: 24px; align-items: start; }
     .side {
