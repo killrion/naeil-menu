@@ -278,6 +278,55 @@
     box-shadow: 0 10px 26px var(--shadow);
     scroll-margin-top: 12px;
   }
+  @media (max-width: 919px) {
+    .ep { scroll-margin-top: calc(76px + env(safe-area-inset-top)); }
+  }
+
+  /* ── 모바일 상단 고정 바로가기 바 ──────── */
+  .jump-pinned {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 60;
+    display: flex; align-items: center; gap: 8px;
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+    background: rgba(255, 255, 255, .96);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--line);
+    box-shadow: 0 6px 18px rgba(154, 118, 42, .14);
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .18s ease, opacity .18s ease;
+  }
+  .jump-pinned.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .jump-pinned .jump-chips {
+    flex: 1 1 auto; min-width: 0;
+    padding: 2px 2px 2px 2px;
+  }
+  .jump-pinned .jump-chip {
+    min-width: 44px; min-height: 40px; padding: 0 9px;
+    font-size: 16px; border-radius: 10px;
+  }
+  .jump-top-btn {
+    -webkit-appearance: none; appearance: none;
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+    min-height: 40px; padding: 0 11px;
+    border: 2px solid var(--cta); border-radius: 10px;
+    background: var(--cta); color: var(--cta-ink);
+    font-size: 13px; font-weight: 800; line-height: 1; white-space: nowrap;
+    box-shadow: 0 3px 10px var(--shadow); cursor: pointer;
+  }
+  .jump-top-btn:hover { filter: brightness(1.06); }
+  .jump-top-btn:active { transform: translateY(1px); box-shadow: none; }
+  .jump-top-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  @media (min-width: 920px) {
+    .jump-pinned { display: none !important; }
+  }
   .ep-h { margin: 0; }
   .ep-head {
     -webkit-appearance: none; appearance: none;
@@ -538,6 +587,11 @@
   </footer>
 </div>
 
+<nav id="jumpPinned" class="jump-pinned" aria-label="편 번호 바로가기 고정 바" aria-hidden="true">
+  <div class="jump-chips" id="jumpPinnedChips" role="group" aria-label="편 번호 선택"></div>
+  <button type="button" id="jumpTopBtn" class="jump-top-btn" aria-label="맨 위로 이동">↑ 맨위</button>
+</nav>
+
 <script>
 (function () {
   'use strict';
@@ -548,6 +602,9 @@
   var emptyClearEl = document.getElementById('emptyClear');
   var resultEl = document.getElementById('result');
   var jumpEl = document.getElementById('jumpChips');
+  var jumpPinnedEl = document.getElementById('jumpPinned');
+  var jumpPinnedChipsEl = document.getElementById('jumpPinnedChips');
+  var jumpTopBtn = document.getElementById('jumpTopBtn');
   var qEl = document.getElementById('q');
   var clearEl = document.getElementById('clear');
   var sortEl = document.getElementById('sort');
@@ -557,10 +614,17 @@
 
   var cardMap = {};
   var chipMap = {};
+  var pinnedChipMap = {};
   var EPS = [];
 
   Array.prototype.slice.call(jumpEl.querySelectorAll('.jump-chip')).forEach(function (chip) {
-    chipMap[chip.dataset.ep] = chip;
+    var ep = chip.dataset.ep;
+    chipMap[ep] = chip;
+    if (jumpPinnedChipsEl) {
+      var clone = chip.cloneNode(true);
+      jumpPinnedChipsEl.appendChild(clone);
+      pinnedChipMap[ep] = clone;
+    }
   });
 
   Array.prototype.slice.call(listEl.querySelectorAll('.ep')).forEach(function (art) {
@@ -628,6 +692,9 @@
     });
     reorder(listEl, order.map(function (ep) { return cardMap[ep].art; }));
     reorder(jumpEl, order.map(function (ep) { return chipMap[ep]; }));
+    if (jumpPinnedChipsEl) {
+      reorder(jumpPinnedChipsEl, order.map(function (ep) { return pinnedChipMap[ep]; }));
+    }
 
     var visEps = 0, visRows = 0, visLinks = 0;
     var allOpen = true;
@@ -663,6 +730,8 @@
       var visible = epRows > 0;
       c.art.hidden = !visible;
       chip.hidden = !visible;
+      var pChip = pinnedChipMap[ep];
+      if (pChip) pChip.hidden = !visible;
 
       if (visible) {
         visEps++; visRows += epRows; visLinks += epLinks;
@@ -675,6 +744,10 @@
         c.art.classList.toggle('open', isOpen);
         chip.classList.toggle('on', isOpen);
         chip.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
+        if (pChip) {
+          pChip.classList.toggle('on', isOpen);
+          pChip.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
+        }
         if (!nq && !isOpen) allOpen = false;
         setMark(c.name, c.menu, nq);
       } else {
@@ -683,6 +756,10 @@
         c.art.classList.remove('open');
         chip.classList.remove('on');
         chip.setAttribute('aria-pressed', 'false');
+        if (pChip) {
+          pChip.classList.remove('on');
+          pChip.setAttribute('aria-pressed', 'false');
+        }
       }
     });
 
@@ -761,38 +838,17 @@
 
   var chipDragged = false;
   var dragActive = false;
+  var dragTarget = null;
   var dragStartX = 0;
   var dragStartScroll = 0;
 
-  jumpEl.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    dragActive = true;
-    chipDragged = false;
-    dragStartX = e.clientX;
-    dragStartScroll = jumpEl.scrollLeft;
-  });
-  window.addEventListener('pointermove', function (e) {
-    if (!dragActive) return;
-    var dx = e.clientX - dragStartX;
-    if (Math.abs(dx) > 4) {
-      chipDragged = true;
-      jumpEl.classList.add('dragging');
-      jumpEl.scrollLeft = dragStartScroll - dx;
-    }
-  });
-  window.addEventListener('pointerup', function () {
-    if (!dragActive) return;
-    dragActive = false;
-    jumpEl.classList.remove('dragging');
-  });
-  jumpEl.addEventListener('wheel', function (e) {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && jumpEl.scrollWidth > jumpEl.clientWidth) {
-      e.preventDefault();
-      jumpEl.scrollLeft += e.deltaY;
-    }
-  }, { passive: false });
+  function centerChipInBar(bar, chip) {
+    if (!bar || !chip || bar.scrollWidth <= bar.clientWidth) return;
+    var left = chip.offsetLeft - (bar.clientWidth / 2) + (chip.offsetWidth / 2);
+    bar.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
 
-  jumpEl.addEventListener('click', function (e) {
+  function handleChipClick(e) {
     if (chipDragged) {
       chipDragged = false;
       e.preventDefault();
@@ -805,13 +861,75 @@
     if (state.q) { qEl.value = ''; state.q = ''; state.forceClosed.clear(); }
     state.open = new Set([ep]);
     refresh();
+    centerChipInBar(jumpEl, chipMap[ep]);
+    if (jumpPinnedChipsEl && pinnedChipMap[ep]) centerChipInBar(jumpPinnedChipsEl, pinnedChipMap[ep]);
     var card = document.getElementById('ep-' + ep);
     if (card && card.scrollIntoView) {
       card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     }
     var head = card ? card.querySelector('.ep-head') : null;
     if (head) head.focus({ preventScroll: true });
+  }
+
+  function bindChipBar(bar) {
+    if (!bar) return;
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragActive = true;
+      dragTarget = bar;
+      chipDragged = false;
+      dragStartX = e.clientX;
+      dragStartScroll = bar.scrollLeft;
+    });
+    bar.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && bar.scrollWidth > bar.clientWidth) {
+        e.preventDefault();
+        bar.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+    bar.addEventListener('click', handleChipClick);
+  }
+
+  window.addEventListener('pointermove', function (e) {
+    if (!dragActive || !dragTarget) return;
+    var dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 4) {
+      chipDragged = true;
+      dragTarget.classList.add('dragging');
+      dragTarget.scrollLeft = dragStartScroll - dx;
+    }
   });
+  window.addEventListener('pointerup', function () {
+    if (!dragActive) return;
+    dragActive = false;
+    if (dragTarget) dragTarget.classList.remove('dragging');
+    dragTarget = null;
+  });
+
+  bindChipBar(jumpEl);
+  bindChipBar(jumpPinnedChipsEl);
+
+  if (jumpTopBtn) {
+    jumpTopBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  function updatePinnedBar() {
+    if (!jumpPinnedEl) return;
+    if (window.innerWidth >= 920) {
+      jumpPinnedEl.classList.remove('show');
+      jumpPinnedEl.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    var rect = jumpEl.getBoundingClientRect();
+    var show = rect.bottom < 0;
+    jumpPinnedEl.classList.toggle('show', show);
+    jumpPinnedEl.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+  window.addEventListener('scroll', updatePinnedBar, { passive: true });
+  window.addEventListener('resize', updatePinnedBar, { passive: true });
+  updatePinnedBar();
 
   refresh();
 })();
