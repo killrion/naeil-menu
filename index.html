@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFC42E">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16120A">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#FFFFFF">
 <title>내일 뭐 먹지? 재료 모음</title>
 <style>
   /*
@@ -25,62 +25,64 @@
   */
 
   :root {
-    color-scheme: light dark;
-    --ground: #FFC42E;
-    --ground-hi: #FFD65C;
-    --ground-soft: #4A3818;
-    --ground-dot: rgba(36, 28, 14, .08);
-    --ink: #241C0E;
-    --ink-soft: #63502F;
-    --card: #FFFBF0;
+    color-scheme: light;
+    --ground: #FFFFFF;
+    --ground-hi: #FFFFFF;
+    --ground-soft: #7A674D;
+    --ground-dot: rgba(184, 144, 64, .06);
+    --ink: #211B13;
+    --ink-soft: #6F5E48;
+    --card: #FFFFFF;
     --field: #FFFFFF;
-    --tile: #FFF3D4;
-    --line: #241C0E;
-    --line-soft: rgba(36, 28, 14, .16);
-    --price: #B02C07;
-    --cta: #2555D4;
+    --tile: #FBF8F1;
+    --line: #C9A24B;
+    --line-soft: rgba(184, 144, 64, .22);
+    --price: #9A6B11;
+    --cta: #9E731A;
     --cta-ink: #FFFFFF;
-    --focus: #12328C;
-    --shadow: #241C0E;
-    --head-hover: #FFF2CD;
-    --disclosure-bg: rgba(255, 251, 240, .82);
-    --rocket-bg: #E0EAFF;
-    --rocket-ink: #16388F;
-    --fresh-bg: #D5F3E0;
-    --fresh-ink: #0B5A3B;
-    --none-bg: #FFEBC2;
-    --none-ink: #604500;
-    --mark-bg: #FFE066;
-    --mark-ink: #241C0E;
+    --focus: #8A600D;
+    --shadow: rgba(154, 118, 42, .12);
+    --head-hover: #FCF9F2;
+    --disclosure-bg: #FCF9F2;
+    --rocket-bg: #EDF3FF;
+    --rocket-ink: #1E4499;
+    --fresh-bg: #EAF8F0;
+    --fresh-ink: #116241;
+    --none-bg: #F7EFE0;
+    --none-ink: #6B5220;
+    --mark-bg: #F3E0A8;
+    --mark-ink: #211B13;
     --display: Jua, Pretendard, system-ui, sans-serif;
     --read: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ground: #16120A;
-      --ground-hi: #251C0E;
-      --ground-soft: #D8C7A5;
-      --ground-dot: rgba(255, 220, 140, .06);
-      --ink: #FFF3D8;
-      --ink-soft: #D2C0A0;
-      --card: #251F14;
-      --field: #1B1610;
-      --tile: #302819;
-      --line: #7A6746;
-      --line-soft: rgba(255, 240, 205, .15);
-      --price: #FF9E63;
-      --cta: #2A5BE0;
+      --ground: #FFFFFF;
+      --ground-hi: #FFFFFF;
+      --ground-soft: #7A674D;
+      --ground-dot: rgba(184, 144, 64, .06);
+      --ink: #211B13;
+      --ink-soft: #6F5E48;
+      --card: #FFFFFF;
+      --field: #FFFFFF;
+      --tile: #FBF8F1;
+      --line: #C9A24B;
+      --line-soft: rgba(184, 144, 64, .22);
+      --price: #9A6B11;
+      --cta: #9E731A;
       --cta-ink: #FFFFFF;
-      --focus: #FFD44A;
-      --shadow: #000000;
-      --head-hover: #302819;
-      --disclosure-bg: rgba(37, 31, 20, .92);
-      --rocket-bg: rgba(110, 160, 255, .22);
-      --rocket-ink: #B7CEFF;
-      --fresh-bg: rgba(80, 220, 150, .2);
-      --fresh-ink: #9AEEBD;
-      --none-bg: rgba(255, 200, 70, .16);
-      --none-ink: #FFDB93;
+      --focus: #8A600D;
+      --shadow: rgba(154, 118, 42, .12);
+      --head-hover: #FCF9F2;
+      --disclosure-bg: #FCF9F2;
+      --rocket-bg: #EDF3FF;
+      --rocket-ink: #1E4499;
+      --fresh-bg: #EAF8F0;
+      --fresh-ink: #116241;
+      --none-bg: #F7EFE0;
+      --none-ink: #6B5220;
+      --mark-bg: #F3E0A8;
+      --mark-ink: #211B13;
     }
   }
 
@@ -125,8 +127,8 @@
   .brand { display: flex; align-items: center; gap: 12px; }
   .logo {
     width: 72px; height: 72px; flex: none; display: block;
-    border-radius: 50%; border: 2.5px solid var(--line);
-    background: #FFF7DC; box-shadow: 3px 3px 0 var(--shadow);
+    border-radius: 50%; border: 2px solid var(--line);
+    background: #FFFFFF; box-shadow: 0 6px 18px var(--shadow);
   }
   .brand-txt { min-width: 0; }
   h1 {
@@ -139,8 +141,8 @@
   .h1-sub {
     display: inline-block; font-size: 19px; line-height: 1;
     padding: 5px 10px 6px; border-radius: 10px;
-    background: var(--ink); color: var(--ground);
-    box-shadow: 2px 2px 0 var(--shadow);
+    background: var(--cta); color: var(--cta-ink);
+    box-shadow: 0 4px 12px var(--shadow);
   }
   .tagline { margin: 4px 0 0; font-size: 14px; line-height: 1.45; font-weight: 700; color: var(--ink); }
   .handle { margin: 3px 0 0; font-size: 13px; font-weight: 800; color: var(--ground-soft); }
@@ -154,8 +156,8 @@
   /* ── 검색·정렬 팻말 ────────────────────── */
   .panel {
     background: var(--card);
-    border: 2.5px solid var(--line); border-radius: 20px;
-    box-shadow: 4px 4px 0 var(--shadow);
+    border: 1.5px solid var(--line); border-radius: 20px;
+    box-shadow: 0 10px 28px var(--shadow);
     padding: 14px 14px 12px;
     display: grid; gap: 10px;
   }
@@ -216,7 +218,7 @@
     font-size: 14px; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer;
   }
   .seg button + button { border-left: 2px solid var(--line); }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+  .seg button[aria-pressed="true"] { background: var(--cta); color: var(--cta-ink); }
   .seg button:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; }
   .seg button:not([aria-pressed="true"]):hover { background: var(--head-hover); }
 
@@ -247,7 +249,7 @@
   .jump-chip:hover { background: var(--head-hover); }
   .jump-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .jump-chip:active { transform: translate(2px, 2px); box-shadow: none; }
-  .jump-chip.on { background: var(--ink); color: var(--ground); box-shadow: none; transform: translate(2px, 2px); }
+  .jump-chip.on { background: var(--cta); color: var(--cta-ink); box-shadow: none; transform: translate(1px, 1px); }
 
   .status-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -272,8 +274,8 @@
   .list { display: grid; gap: 14px; min-width: 0; }
   .ep {
     background: var(--card);
-    border: 2.5px solid var(--line); border-radius: 20px;
-    box-shadow: 4px 4px 0 var(--shadow);
+    border: 1.5px solid var(--line); border-radius: 20px;
+    box-shadow: 0 10px 26px var(--shadow);
     scroll-margin-top: 12px;
   }
   .ep-h { margin: 0; }
@@ -306,7 +308,7 @@
     display: inline-block;
     font-family: var(--display); font-size: 13px; line-height: 1;
     padding: 3px 7px 4px; border-radius: 7px; letter-spacing: .02em;
-    background: var(--ink); color: var(--ground);
+    background: var(--cta); color: var(--cta-ink);
   }
   .ep-name { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
   .ep-subbar {
@@ -380,11 +382,11 @@
   .cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     min-height: 44px; padding: 0 13px 0 15px;
-    border: 2px solid var(--line); border-radius: 12px;
+    border: 1.5px solid var(--cta); border-radius: 12px;
     background: var(--cta); color: var(--cta-ink);
     font-size: 15px; font-weight: 800; line-height: 1; text-decoration: none; white-space: nowrap;
-    box-shadow: 2px 2px 0 var(--shadow);
-    transition: transform .08s ease, box-shadow .08s ease;
+    box-shadow: 0 5px 14px var(--shadow);
+    transition: transform .08s ease, box-shadow .08s ease, filter .12s ease;
   }
   .cta svg { width: 16px; height: 16px; }
   .cta:hover { filter: brightness(1.07); }
