@@ -1889,7 +1889,7 @@ footer { margin-top: 34px; padding: 0 6px; text-align: center; }
     var attempt = 0;
     function once() {
       attempt++;
-      return ghFetch('/contents/site-config.json?ref=main').then(function (res) {
+      return ghFetch('/repos/' + REPO + '/contents/site-config.json?ref=main').then(function (res) {
         if (res.ok) return res.json().then(function (j) { return j.sha || null; });
         if (res.status === 404) return null;
         if (res.status === 401) throw new Error('토큰이 올바르지 않거나 만료됐어요. (401)');
@@ -1898,7 +1898,7 @@ footer { margin-top: 34px; padding: 0 6px; text-align: center; }
       }).then(function (sha) {
         var body = { message: 'Update site-config.json via admin editor', content: toBase64(text), branch: 'main' };
         if (sha) body.sha = sha;
-        return ghFetch('/contents/site-config.json', { method: 'PUT', body: JSON.stringify(body) });
+        return ghFetch('/repos/' + REPO + '/contents/site-config.json', { method: 'PUT', body: JSON.stringify(body) });
       }).then(function (res) {
         if (res.ok) return res.json();
         return res.json().catch(function () { return {}; }).then(function (err) {
