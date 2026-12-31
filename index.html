@@ -53,17 +53,17 @@
 }
 :root {
   color-scheme: light dark;
-  --bg: #eef2ec;
-  --bg-top: #e2ecdd;
+  --bg: #f3f4f6;
+  --bg-top: #eceef1;
   --card: #ffffff;
-  --ink: #1d2b21;
-  --sub: #5c6d60;
-  --line: #d8e2d4;
-  --accent: #d94f68;
-  --accent-ink: #ffffff;
+  --ink: #1d2024;
+  --sub: #5f6670;
+  --line: #dfe3e8;
+  --accent: #ff9f1c;
+  --accent-ink: #1c1508;
   --rocket: #2f6fd0;
   --star: #e8a13a;
-  --chip: #f0f4ec;
+  --chip: #f0f2f5;
   --notice-bg: #fbf6e9;
   --notice-line: #eadfc8;
   --notice-ink: #6b5b3e;
@@ -74,17 +74,17 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141a15;
-    --bg-top: #1b261c;
-    --card: #202922;
-    --ink: #eef3ec;
-    --sub: #a7b8a9;
-    --line: #334033;
-    --accent: #ef7d92;
-    --accent-ink: #2a1218;
+    --bg: #16171a;
+    --bg-top: #1d1f24;
+    --card: #22252a;
+    --ink: #f1f3f5;
+    --sub: #a8b0ba;
+    --line: #343942;
+    --accent: #ffb038;
+    --accent-ink: #1c1508;
     --rocket: #7fb0ef;
     --star: #f0b95e;
-    --chip: #29352a;
+    --chip: #2d3138;
     --notice-bg: #2a271d;
     --notice-line: #3d3829;
     --notice-ink: #d8cba9;
@@ -1827,8 +1827,7 @@ footer { margin-top: 34px; padding: 0 6px; text-align: center; }
     return fetch(API + path, {
       method: opts.method || 'GET',
       headers: headers,
-      body: opts.body || undefined,
-      cache: 'no-store'
+      body: opts.body || undefined
     });
   }
 
