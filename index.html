@@ -496,12 +496,119 @@
     footer { grid-column: 1 / -1; }
     .ep-name { font-size: 22px; }
   }
+  /* ── 메인 탭 (레시피 재료 / 조리도구 50) ── */
+  .tabbar-wrap { max-width: 1080px; margin: 0 auto 14px; }
+  .tabbar {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 2px solid var(--line); border-radius: 16px; overflow: hidden;
+    background: var(--field); box-shadow: 2px 2px 0 var(--shadow);
+  }
+  .tab-btn {
+    -webkit-appearance: none; appearance: none;
+    min-height: 54px; padding: 0 10px; border: 0; background: transparent; color: var(--ink);
+    font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    white-space: nowrap; cursor: pointer;
+    transition: background .12s ease, color .12s ease;
+  }
+  .tab-btn + .tab-btn { border-left: 2px solid var(--line); }
+  .tab-btn:hover { background: var(--head-hover); }
+  .tab-btn[aria-selected="true"] { background: var(--cta); color: var(--cta-ink); }
+  .tab-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; }
+  @keyframes tabPanelIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  .tabpanel-in { animation: tabPanelIn .22s ease; }
+
+  /* ── 조리도구 50 탭 ── */
+  .cat-chips {
+    display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .cat-chips::-webkit-scrollbar { display: none; }
+  @media (pointer: fine) {
+    .cat-chips { flex-wrap: wrap; overflow-x: visible; }
+  }
+  .cat-chip {
+    -webkit-appearance: none; appearance: none;
+    flex: none; display: inline-flex; align-items: center; gap: 5px;
+    min-height: 44px; padding: 0 13px;
+    border: 2px solid var(--line); border-radius: 999px;
+    background: var(--field); color: var(--ink);
+    font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    box-shadow: 2px 2px 0 var(--shadow); cursor: pointer;
+  }
+  .cat-chip .cnt { font-size: 12.5px; font-weight: 800; opacity: .72; }
+  .cat-chip:hover { background: var(--head-hover); }
+  .cat-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .cat-chip[aria-pressed="true"] { background: var(--cta); color: var(--cta-ink); border-color: var(--cta); box-shadow: none; }
+  .cat-chip[aria-pressed="true"] .cnt { opacity: .9; }
+
+  .tools { display: grid; gap: 12px; min-width: 0; }
+  .tool {
+    background: var(--card);
+    border: 1.5px solid var(--line); border-radius: 18px;
+    box-shadow: 0 8px 22px var(--shadow);
+    padding: 13px 13px 13px;
+    display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; align-items: start;
+  }
+  .tool-ico {
+    width: 56px; height: 56px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 16px;
+    background: #FBF6EA;
+    border: 1.5px solid rgba(201, 162, 75, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(154, 118, 42, .08);
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+    font-size: 30px; line-height: 1;
+    user-select: none; -webkit-user-select: none;
+  }
+  .tool-main { min-width: 0; }
+  .tool-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; }
+  .tool-no {
+    display: inline-block; flex: none;
+    font-family: var(--display); font-size: 15px; line-height: 1;
+    padding: 4px 8px; border-radius: 8px; letter-spacing: .02em;
+    background: var(--cta); color: var(--cta-ink);
+  }
+  .tool-name { margin: 0; min-width: 0; font-size: 21px; font-weight: 800; line-height: 1.28; letter-spacing: -.015em; color: var(--ink); }
+  .tool-reason { margin: 7px 0 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+  .tool-tag { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; font-weight: 600; color: var(--ink-soft); }
+  .tool-tag-label {
+    display: inline-block; margin-right: 4px; padding: 2px 7px 3px;
+    border-radius: 999px; border: 1.5px solid var(--line-soft); background: var(--tile);
+    font-size: 12px; font-weight: 800; line-height: 1.25; color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .tool-foot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tool-cta { min-height: 48px; padding: 0 16px 0 18px; font-size: 16.5px; gap: 6px; }
+  .tool-cta svg { width: 18px; height: 18px; }
+
+  @media (max-width: 430px) {
+    .tab-btn { font-size: 18px; min-height: 50px; }
+    .tool { padding: 11px 11px; column-gap: 10px; }
+    .tool-name { font-size: 20px; }
+    .tool-reason { font-size: 15.5px; }
+    .tool-cta { min-height: 46px; font-size: 15.5px; padding: 0 13px 0 15px; }
+    .tool-cta svg { width: 16px; height: 16px; }
+  }
+  @media (min-width: 920px) {
+    .tool-name { font-size: 22px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; scroll-behavior: auto !important; }
+    .tabpanel-in { animation: none !important; }
   }
 </style>
 </head>
 <body>
+<div class="tabbar-wrap">
+  <nav class="tabbar" role="tablist" aria-label="페이지 구분">
+    <button type="button" class="tab-btn" id="tabRecipes" role="tab" aria-selected="true" aria-controls="panelRecipes">🥗 레시피 재료</button>
+    <button type="button" class="tab-btn" id="tabTools" role="tab" aria-selected="false" aria-controls="panelTools">🍳 조리도구 50</button>
+  </nav>
+</div>
+
+<div id="panelRecipes" role="tabpanel" aria-labelledby="tabRecipes">
 <a class="skip" href="#list">재료 목록으로 건너뛰기</a>
 
 <div class="layout">
@@ -593,6 +700,105 @@
   <div class="jump-chips" id="jumpPinnedChips" role="group" aria-label="편 번호 선택"></div>
   <button type="button" id="jumpTopBtn" class="jump-top-btn" aria-label="맨 위로 이동">↑ 맨위</button>
 </nav>
+</div><!-- /panelRecipes -->
+
+<section id="panelTools" role="tabpanel" aria-labelledby="tabTools" hidden>
+<div class="layout">
+  <div class="side">
+    <header class="masthead">
+      <div class="brand">
+        <img class="logo" src="assets/logo.png" width="72" height="72" alt="내일 뭐 먹지? 로고">
+        <div class="brand-txt">
+          <h1>내일 뭐 먹지? <span class="h1-sub">조리도구 50</span></h1>
+          <p class="tagline">요리 쇼츠에 자주 나오는 조리도구를 카테고리별로 50개 골랐어요. 필요한 것만 골라 쿠팡에서 바로 담아 보세요.</p>
+          <p class="handle">@naeil_menu · 요리 쇼츠</p>
+        </div>
+      </div>
+      <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </header>
+
+    <section class="panel" aria-label="조리도구 검색과 카테고리 필터">
+      <div class="search">
+        <svg class="lens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+        <input id="toolQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="조리도구명·검색어·포인트 검색 (예: 냄비)" aria-label="조리도구명, 검색어, 포인트 검색">
+        <button id="toolClear" class="clear" type="button" aria-label="조리도구 검색어 지우기" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+
+      <div class="cat-chips" id="toolCats" role="group" aria-label="카테고리 필터"><button type="button" class="cat-chip on" data-cat="all" aria-pressed="true">전체 <span class="cnt">(50)</span></button><button type="button" class="cat-chip" data-cat="팬·냄비·찜기" aria-pressed="false">팬·냄비·찜기 <span class="cnt">(10)</span></button><button type="button" class="cat-chip" data-cat="칼·가위·도마" aria-pressed="false">칼·가위·도마 <span class="cnt">(9)</span></button><button type="button" class="cat-chip" data-cat="조리도구 세트" aria-pressed="false">조리도구 세트 <span class="cnt">(9)</span></button><button type="button" class="cat-chip" data-cat="소형가전·계량" aria-pressed="false">소형가전·계량 <span class="cnt">(8)</span></button><button type="button" class="cat-chip" data-cat="보관·위생·소모품" aria-pressed="false">보관·위생·소모품 <span class="cnt">(14)</span></button></div>
+
+      <div class="status-row">
+        <p class="result" id="toolResult" role="status" aria-live="polite">조리도구 50개 · 쿠팡 링크 50개</p>
+        <button id="toolReset" class="btn" type="button" hidden>전체 보기</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="list-col">
+    <main id="toolList" class="tools" aria-label="조리도구 50 목록"><article class="tool" data-cat="팬·냄비·찜기" data-tool="01-인덕션-프라이팬-28cm"><span class="tool-ico" aria-hidden="true">🍳</span><div class="tool-main"><div class="tool-head"><span class="tool-no">01</span><h3 class="tool-name">인덕션 프라이팬 28cm</h3></div><p class="tool-reason">가장 무난한 국민 후라이팬 사이즈</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">해피콜 인덕션 프라이팬 28cm</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTc3M5RkW" target="_blank" rel="noopener noreferrer sponsored" data-tool="01-인덕션-프라이팬-28cm" aria-label="인덕션 프라이팬 28cm 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="팬·냄비·찜기" data-tool="02-깊은-궁중팬웍-28cm"><span class="tool-ico" aria-hidden="true">🥘</span><div class="tool-main"><div class="tool-head"><span class="tool-no">02</span><h3 class="tool-name">깊은 궁중팬(웍) 28cm</h3></div><p class="tool-reason">제육·볶음밥·튀김 만능 팬</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">테팔 인덕션 궁중팬 28cm</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTdqVNFRI" target="_blank" rel="noopener noreferrer sponsored" data-tool="02-깊은-궁중팬웍-28cm" aria-label="깊은 궁중팬(웍) 28cm 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="팬·냄비·찜기" data-tool="03-계란말이-사각팬"><span class="tool-ico" aria-hidden="true">🥚</span><div class="tool-main"><div class="tool-head"><span class="tool-no">03</span><h3 class="tool-name">계란말이 사각팬</h3></div><p class="tool-reason">아침·도시락·쇼츠 단골 아이템</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">네오플램 계란말이팬 미니</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTdPrJM7g" target="_blank" rel="noopener noreferrer sponsored" data-tool="03-계란말이-사각팬" aria-label="계란말이 사각팬 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="팬·냄비·찜기" data-tool="04-뚝배기-3호국-찌개용"><span class="tool-ico" aria-hidden="true">🍲</span><div class="tool-main"><div class="tool-head"><span class="tool-no">04</span><h3 class="tool-name">뚝배기 3호(국·찌개용)</h3></div><p class="tool-reason">찌개·계란찜·김치찌개 필수</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">삼미 뚝배기 3호 인덕션</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTecPDciG" target="_blank" rel="noopener noreferrer sponsored" data-tool="04-뚝배기-3호국-찌개용" aria-label="뚝배기 3호(국·찌개용) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="팬·냄비·찜기" data-tool="05-스텐-편수냄비-18cm"><span class="tool-ico" aria-hidden="true">🍜</span><div class="tool-main"><div class="tool-head"><span class="tool-no">05</span><h3 class="tool-name">스텐 편수냄비 18cm</h3></div><p class="tool-reason">라면·국물·소스용 국민 사이즈</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">키친아트 스텐 편수냄비 18cm</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTezHA2w0" target="_blank" rel="noopener noreferrer sponsored" data-tool="05-스텐-편수냄비-18cm" aria-label="스텐 편수냄비 18cm 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="팬·냄비·찜기" data-tool="06-스텐-전골냄비-24cm"><span class="tool-ico" aria-hidden="true">🫕</span><div class="tool-main"><div class="tool-head"><span class="tool-no">06</span><h3 class="tool-name">스텐 전골냄비 24cm</h3></div><p class="tool-reason">찌개·전골·샤브샤브용</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">락앤락 스텐 전골냄비 24cm</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTeXytac8" target="_blank" rel="noopener noreferrer sponsored" data-tool="06-스텐-전골냄비-24cm" aria-label="스텐 전골냄비 24cm 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="팬·냄비·찜기" data-tool="07-스텐-찜기냄비-겸용"><span class="tool-ico" aria-hidden="true">🥟</span><div class="tool-main"><div class="tool-head"><span class="tool-no">07</span><h3 class="tool-name">스텐 찜기(냄비 겸용)</h3></div><p class="tool-reason">삶은계란·만두·야채 찜기</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">스테인리스 찜기 삼발이 만능</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTflPUsYC" target="_blank" rel="noopener noreferrer sponsored" data-tool="07-스텐-찜기냄비-겸용" aria-label="스텐 찜기(냄비 겸용) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="팬·냄비·찜기" data-tool="08-실리콘-찜기전자레인지"><span class="tool-ico" aria-hidden="true">♨️</span><div class="tool-main"><div class="tool-head"><span class="tool-no">08</span><h3 class="tool-name">실리콘 찜기(전자레인지)</h3></div><p class="tool-reason">자취·간단요리 급상승템</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">실리콘 전자레인지 찜기</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTfISxefY" target="_blank" rel="noopener noreferrer sponsored" data-tool="08-실리콘-찜기전자레인지" aria-label="실리콘 찜기(전자레인지) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="팬·냄비·찜기" data-tool="09-기름-튐-방지-덮개"><span class="tool-ico" aria-hidden="true">🛡️</span><div class="tool-main"><div class="tool-head"><span class="tool-no">09</span><h3 class="tool-name">기름 튐 방지 덮개</h3></div><p class="tool-reason">고기·전 구울 때 필수</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">스텐 기름튐방지 덮개 28cm</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTf54O4Ie" target="_blank" rel="noopener noreferrer sponsored" data-tool="09-기름-튐-방지-덮개" aria-label="기름 튐 방지 덮개 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="팬·냄비·찜기" data-tool="10-강화유리-프라이팬-뚜껑"><span class="tool-ico" aria-hidden="true">🪟</span><div class="tool-main"><div class="tool-head"><span class="tool-no">10</span><h3 class="tool-name">강화유리 프라이팬 뚜껑</h3></div><p class="tool-reason">만두·계란·조림용 만능 뚜껑</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">멀티 유리 뚜껑 28cm</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTgtmwc68" target="_blank" rel="noopener noreferrer sponsored" data-tool="10-강화유리-프라이팬-뚜껑" aria-label="강화유리 프라이팬 뚜껑 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="칼·가위·도마" data-tool="11-올스텐-주방가위"><span class="tool-ico" aria-hidden="true">✂️</span><div class="tool-main"><div class="tool-head"><span class="tool-no">11</span><h3 class="tool-name">올스텐 주방가위</h3></div><p class="tool-reason">고기·김치·찌개 속 자르기 필수</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">도루코 올스텐 주방가위</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTgQuetSS" target="_blank" rel="noopener noreferrer sponsored" data-tool="11-올스텐-주방가위" aria-label="올스텐 주방가위 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="칼·가위·도마" data-tool="12-식도산도쿠-17cm"><span class="tool-ico" aria-hidden="true">🔪</span><div class="tool-main"><div class="tool-head"><span class="tool-no">12</span><h3 class="tool-name">식도(산도쿠) 17cm</h3></div><p class="tool-reason">재구매율 높은 메인 식칼</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">글로벌나이프 식도 산도쿠</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVThdS1WUK" target="_blank" rel="noopener noreferrer sponsored" data-tool="12-식도산도쿠-17cm" aria-label="식도(산도쿠) 17cm 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="칼·가위·도마" data-tool="13-과도소형-칼"><span class="tool-ico" aria-hidden="true">🗡️</span><div class="tool-main"><div class="tool-head"><span class="tool-no">13</span><h3 class="tool-name">과도(소형 칼)</h3></div><p class="tool-reason">과일·마늘·작은 재료 손질</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">도루코 과도 스테인리스</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVThAWNs5I" target="_blank" rel="noopener noreferrer sponsored" data-tool="13-과도소형-칼" aria-label="과도(소형 칼) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="칼·가위·도마" data-tool="14-TPU-항균-도마-세트"><span class="tool-ico" aria-hidden="true">🪵</span><div class="tool-main"><div class="tool-head"><span class="tool-no">14</span><h3 class="tool-name">TPU 항균 도마 세트</h3></div><p class="tool-reason">김치·생고기 색 배임 방지</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">모도리 TPU 도마 세트</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVThYczY1k" target="_blank" rel="noopener noreferrer sponsored" data-tool="14-TPU-항균-도마-세트" aria-label="TPU 항균 도마 세트 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="칼·가위·도마" data-tool="15-감자칼필러"><span class="tool-ico" aria-hidden="true">🥔</span><div class="tool-main"><div class="tool-head"><span class="tool-no">15</span><h3 class="tool-name">감자칼(필러)</h3></div><p class="tool-reason">껍질 얇게 깎이는 국민 필러</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">빅토리녹스 감자칼 필러</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTiljs5C0" target="_blank" rel="noopener noreferrer sponsored" data-tool="15-감자칼필러" aria-label="감자칼(필러) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="칼·가위·도마" data-tool="16-만능-채칼-세트"><span class="tool-ico" aria-hidden="true">🥒</span><div class="tool-main"><div class="tool-head"><span class="tool-no">16</span><h3 class="tool-name">만능 채칼 세트</h3></div><p class="tool-reason">양배추·오이·무 채썰기 초고속</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">다기능 야채 채칼 슬라이서</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTiICrtjo" target="_blank" rel="noopener noreferrer sponsored" data-tool="16-만능-채칼-세트" aria-label="만능 채칼 세트 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="칼·가위·도마" data-tool="17-마늘-다지기수동-초퍼"><span class="tool-ico" aria-hidden="true">🧄</span><div class="tool-main"><div class="tool-head"><span class="tool-no">17</span><h3 class="tool-name">마늘 다지기(수동 초퍼)</h3></div><p class="tool-reason">다진 마늘·양파 눈물 없이 완성</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">당기는 야채 다지기 초퍼</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTi6Pibwy" target="_blank" rel="noopener noreferrer sponsored" data-tool="17-마늘-다지기수동-초퍼" aria-label="마늘 다지기(수동 초퍼) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="칼·가위·도마" data-tool="18-칼갈이샤프너"><span class="tool-ico" aria-hidden="true">⚡</span><div class="tool-main"><div class="tool-head"><span class="tool-no">18</span><h3 class="tool-name">칼갈이(샤프너)</h3></div><p class="tool-reason">무딘 칼 3초 복원</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">3단계 주방 칼갈이 샤프너</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTjt9Ib5o" target="_blank" rel="noopener noreferrer sponsored" data-tool="18-칼갈이샤프너" aria-label="칼갈이(샤프너) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="칼·가위·도마" data-tool="19-주방용-채소-탈수기"><span class="tool-ico" aria-hidden="true">🥬</span><div class="tool-main"><div class="tool-head"><span class="tool-no">19</span><h3 class="tool-name">주방용 채소 탈수기</h3></div><p class="tool-reason">상추·봄동·샐러드 물기 제거</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">옥소 야채 탈수기 샐러드</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTjQ9cssC" target="_blank" rel="noopener noreferrer sponsored" data-tool="19-주방용-채소-탈수기" aria-label="주방용 채소 탈수기 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="조리도구 세트" data-tool="20-실리콘-뒤집개-국자-세트"><span class="tool-ico" aria-hidden="true">🍴</span><div class="tool-main"><div class="tool-head"><span class="tool-no">20</span><h3 class="tool-name">실리콘 뒤집개·국자 세트</h3></div><p class="tool-reason">코팅 팬 스크래치 방지</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">실리만 실리콘 조리도구 세트</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTkelvdoi" target="_blank" rel="noopener noreferrer sponsored" data-tool="20-실리콘-뒤집개-국자-세트" aria-label="실리콘 뒤집개·국자 세트 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="조리도구 세트" data-tool="21-스텐-깊은-국자"><span class="tool-ico" aria-hidden="true">🥣</span><div class="tool-main"><div class="tool-head"><span class="tool-no">21</span><h3 class="tool-name">스텐 깊은 국자</h3></div><p class="tool-reason">국·찌개·삶은계란 투하 꿀템</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">스텐 국자 깊은형 30cm</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTkBDsF4u" target="_blank" rel="noopener noreferrer sponsored" data-tool="21-스텐-깊은-국자" aria-label="스텐 깊은 국자 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="조리도구 세트" data-tool="22-고기-집게스텐"><span class="tool-ico" aria-hidden="true">🥩</span><div class="tool-main"><div class="tool-head"><span class="tool-no">22</span><h3 class="tool-name">고기 집게(스텐)</h3></div><p class="tool-reason">구이·튀김·면발 집기 만능</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">스텐 고기집게 24cm</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTkYTHg7w" target="_blank" rel="noopener noreferrer sponsored" data-tool="22-고기-집게스텐" aria-label="고기 집게(스텐) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="조리도구 세트" data-tool="23-요리용-긴-젓가락"><span class="tool-ico" aria-hidden="true">🥢</span><div class="tool-main"><div class="tool-head"><span class="tool-no">23</span><h3 class="tool-name">요리용 긴 젓가락</h3></div><p class="tool-reason">튀김·볶음·면 삶기 필수</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">실리콘 팁 요리 젓가락</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTll8On7I" target="_blank" rel="noopener noreferrer sponsored" data-tool="23-요리용-긴-젓가락" aria-label="요리용 긴 젓가락 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="조리도구 세트" data-tool="24-미니-거품기"><span class="tool-ico" aria-hidden="true">🌀</span><div class="tool-main"><div class="tool-head"><span class="tool-no">24</span><h3 class="tool-name">미니 거품기</h3></div><p class="tool-reason">계란물·양념장 풀기</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">스텐 미니 거품기 계란</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTlJKW0gC" target="_blank" rel="noopener noreferrer sponsored" data-tool="24-미니-거품기" aria-label="미니 거품기 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="조리도구 세트" data-tool="25-스텐-뜰채-채망"><span class="tool-ico" aria-hidden="true">🥅</span><div class="tool-main"><div class="tool-head"><span class="tool-no">25</span><h3 class="tool-name">스텐 뜰채·채망</h3></div><p class="tool-reason">면·만두·튀김·계란 건지기</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">스텐 뜰채 건지기 대</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTl6J9i8q" target="_blank" rel="noopener noreferrer sponsored" data-tool="25-스텐-뜰채-채망" aria-label="스텐 뜰채·채망 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="조리도구 세트" data-tool="26-기름-브러시실리콘"><span class="tool-ico" aria-hidden="true">🖌️</span><div class="tool-main"><div class="tool-head"><span class="tool-no">26</span><h3 class="tool-name">기름 브러시(실리콘)</h3></div><p class="tool-reason">전·에어프라이어·구이 오일 코팅</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">실리콘 기름솔 바르개</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTmtTZSyO" target="_blank" rel="noopener noreferrer sponsored" data-tool="26-기름-브러시실리콘" aria-label="기름 브러시(실리콘) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="조리도구 세트" data-tool="27-요리용-계량스푼-세트"><span class="tool-ico" aria-hidden="true">🥄</span><div class="tool-main"><div class="tool-head"><span class="tool-no">27</span><h3 class="tool-name">요리용 계량스푼 세트</h3></div><p class="tool-reason">레시피 쇼츠 따라 하기 필수</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">스텐 계량스푼 4종 세트</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTmQ8PKOi" target="_blank" rel="noopener noreferrer sponsored" data-tool="27-요리용-계량스푼-세트" aria-label="요리용 계량스푼 세트 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="조리도구 세트" data-tool="28-내열-계량컵-500ml"><span class="tool-ico" aria-hidden="true">🥛</span><div class="tool-main"><div class="tool-head"><span class="tool-no">28</span><h3 class="tool-name">내열 계량컵 500ml</h3></div><p class="tool-reason">물·육수·소스 정확한 계량</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">유리 내열 계량컵 500ml</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTneJGRGK" target="_blank" rel="noopener noreferrer sponsored" data-tool="28-내열-계량컵-500ml" aria-label="내열 계량컵 500ml 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="소형가전·계량" data-tool="29-디지털-주방저울"><span class="tool-ico" aria-hidden="true">⚖️</span><div class="tool-main"><div class="tool-head"><span class="tool-no">29</span><h3 class="tool-name">디지털 주방저울</h3></div><p class="tool-reason">베이킹·다이어트·정량 요리</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">디지털 주방저울 0.1g</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTnBLtykC" target="_blank" rel="noopener noreferrer sponsored" data-tool="29-디지털-주방저울" aria-label="디지털 주방저울 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="소형가전·계량" data-tool="30-변색-에그타이머"><span class="tool-ico" aria-hidden="true">⏳</span><div class="tool-main"><div class="tool-head"><span class="tool-no">30</span><h3 class="tool-name">변색 에그타이머</h3></div><p class="tool-reason">반숙·완숙 실패 제로 꿀템</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">계란 삶기 변색 에그타이머</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTn2iqhXg" target="_blank" rel="noopener noreferrer sponsored" data-tool="30-변색-에그타이머" aria-label="변색 에그타이머 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="소형가전·계량" data-tool="31-디지털-주방-타이머"><span class="tool-ico" aria-hidden="true">⏲️</span><div class="tool-main"><div class="tool-head"><span class="tool-no">31</span><h3 class="tool-name">디지털 주방 타이머</h3></div><p class="tool-reason">라면·계란·조림 시간 알람</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">자석 디지털 주방타이머</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVToo4i4Wa" target="_blank" rel="noopener noreferrer sponsored" data-tool="31-디지털-주방-타이머" aria-label="디지털 주방 타이머 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="소형가전·계량" data-tool="32-미니-믹서기핸드블렌더"><span class="tool-ico" aria-hidden="true">🥤</span><div class="tool-main"><div class="tool-head"><span class="tool-no">32</span><h3 class="tool-name">미니 믹서기(핸드블렌더)</h3></div><p class="tool-reason">봄동새우전·수프·양념 갈기</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">필립스 핸드블렌더 믹서</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVToNst67M" target="_blank" rel="noopener noreferrer sponsored" data-tool="32-미니-믹서기핸드블렌더" aria-label="미니 믹서기(핸드블렌더) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="소형가전·계량" data-tool="33-에어프라이어-종이호일"><span class="tool-ico" aria-hidden="true">🍟</span><div class="tool-main"><div class="tool-head"><span class="tool-no">33</span><h3 class="tool-name">에어프라이어 종이호일</h3></div><p class="tool-reason">재구매율 최상 소모품</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">에어프라이어 종이호일 원형</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTpaLLJam" target="_blank" rel="noopener noreferrer sponsored" data-tool="33-에어프라이어-종이호일" aria-label="에어프라이어 종이호일 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="소형가전·계량" data-tool="34-실리콘-에어프라이어-용기"><span class="tool-ico" aria-hidden="true">🧺</span><div class="tool-main"><div class="tool-head"><span class="tool-no">34</span><h3 class="tool-name">실리콘 에어프라이어 용기</h3></div><p class="tool-reason">설거지 줄이는 베스트셀러</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">실리콘 에어프라이어 바스켓</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTpynRrem" target="_blank" rel="noopener noreferrer sponsored" data-tool="34-실리콘-에어프라이어-용기" aria-label="실리콘 에어프라이어 용기 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="소형가전·계량" data-tool="35-고기용-심부-온도계"><span class="tool-ico" aria-hidden="true">🌡️</span><div class="tool-main"><div class="tool-head"><span class="tool-no">35</span><h3 class="tool-name">고기용 심부 온도계</h3></div><p class="tool-reason">수육·스테이크·튀김 온도 체크</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">디지털 요리 온도계 탐침형</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTpWztyfY" target="_blank" rel="noopener noreferrer sponsored" data-tool="35-고기용-심부-온도계" aria-label="고기용 심부 온도계 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="소형가전·계량" data-tool="36-오일-스프레이분무기"><span class="tool-ico" aria-hidden="true">🧴</span><div class="tool-main"><div class="tool-head"><span class="tool-no">36</span><h3 class="tool-name">오일 스프레이(분무기)</h3></div><p class="tool-reason">다이어트·에어프라이어 기름 조절</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">유리 오일 스프레이 병</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTqjKUeWG" target="_blank" rel="noopener noreferrer sponsored" data-tool="36-오일-스프레이분무기" aria-label="오일 스프레이(분무기) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="37-스텐-믹싱볼-3종-세트"><span class="tool-ico" aria-hidden="true">🥗</span><div class="tool-main"><div class="tool-head"><span class="tool-no">37</span><h3 class="tool-name">스텐 믹싱볼 3종 세트</h3></div><p class="tool-reason">무침·반죽·얼음물 급랭</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">스텐 믹싱볼 세트 대·중·소</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTqG08tCm" target="_blank" rel="noopener noreferrer sponsored" data-tool="37-스텐-믹싱볼-3종-세트" aria-label="스텐 믹싱볼 3종 세트 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="38-스텐-채반바구니"><span class="tool-ico" aria-hidden="true">🚰</span><div class="tool-main"><div class="tool-head"><span class="tool-no">38</span><h3 class="tool-name">스텐 채반(바구니)</h3></div><p class="tool-reason">야채 씻기·면 물기 빼기</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">스텐 타공 채반 바구니</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTq4gxUvk" target="_blank" rel="noopener noreferrer sponsored" data-tool="38-스텐-채반바구니" aria-label="스텐 채반(바구니) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="39-내열유리-밀폐용기-세트"><span class="tool-ico" aria-hidden="true">🥡</span><div class="tool-main"><div class="tool-head"><span class="tool-no">39</span><h3 class="tool-name">내열유리 밀폐용기 세트</h3></div><p class="tool-reason">반찬·국·냉동밥 보관 1위</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">글라스락 유리 밀폐용기 세트</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTrsICK4G" target="_blank" rel="noopener noreferrer sponsored" data-tool="39-내열유리-밀폐용기-세트" aria-label="내열유리 밀폐용기 세트 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="40-소분-냉동밥-용기"><span class="tool-ico" aria-hidden="true">🍚</span><div class="tool-main"><div class="tool-head"><span class="tool-no">40</span><h3 class="tool-name">소분 냉동밥 용기</h3></div><p class="tool-reason">1인 가구·맞벌이 필수</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">전자레인지 햇반 용기 냉동밥</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTrPPuAPA" target="_blank" rel="noopener noreferrer sponsored" data-tool="40-소분-냉동밥-용기" aria-label="소분 냉동밥 용기 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="41-밀폐-양념통-세트"><span class="tool-ico" aria-hidden="true">🧂</span><div class="tool-main"><div class="tool-head"><span class="tool-no">41</span><h3 class="tool-name">밀폐 양념통 세트</h3></div><p class="tool-reason">소금·설탕·고춧가루 정리</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">원터치 밀폐 양념통 세트</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTsdd5WDY" target="_blank" rel="noopener noreferrer sponsored" data-tool="41-밀폐-양념통-세트" aria-label="밀폐 양념통 세트 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="42-간장-기름-오일병-세트"><span class="tool-ico" aria-hidden="true">🍶</span><div class="tool-main"><div class="tool-head"><span class="tool-no">42</span><h3 class="tool-name">간장·기름 오일병 세트</h3></div><p class="tool-reason">흐르지 않는 주방 정리템</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">유리 오일병 드립프리</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTsArXUmy" target="_blank" rel="noopener noreferrer sponsored" data-tool="42-간장-기름-오일병-세트" aria-label="간장·기름 오일병 세트 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="43-실리콘-지퍼백재사용"><span class="tool-ico" aria-hidden="true">👝</span><div class="tool-main"><div class="tool-head"><span class="tool-no">43</span><h3 class="tool-name">실리콘 지퍼백(재사용)</h3></div><p class="tool-reason">육수·양념·채소 신선 보관</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">실리콘 지퍼백 식품보관</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTsXHt50S" target="_blank" rel="noopener noreferrer sponsored" data-tool="43-실리콘-지퍼백재사용" aria-label="실리콘 지퍼백(재사용) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="44-니트릴-요리용-장갑"><span class="tool-ico" aria-hidden="true">🧤</span><div class="tool-main"><div class="tool-head"><span class="tool-no">44</span><h3 class="tool-name">니트릴 요리용 장갑</h3></div><p class="tool-reason">제육·김치·생고기 손질 필수</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">식품용 니트릴 장갑 100매</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTtkY2Qqi" target="_blank" rel="noopener noreferrer sponsored" data-tool="44-니트릴-요리용-장갑" aria-label="니트릴 요리용 장갑 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="45-일회용-키친타올뽑아쓰는"><span class="tool-ico" aria-hidden="true">🧻</span><div class="tool-main"><div class="tool-head"><span class="tool-no">45</span><h3 class="tool-name">일회용 키친타올(뽑아쓰는)</h3></div><p class="tool-reason">고기 핏물·기름기 닦기 소모품</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">코멧 뽑아쓰는 키친타올</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTtH06prw" target="_blank" rel="noopener noreferrer sponsored" data-tool="45-일회용-키친타올뽑아쓰는" aria-label="일회용 키친타올(뽑아쓰는) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="46-내열-실리콘-오븐장갑"><span class="tool-ico" aria-hidden="true">🥊</span><div class="tool-main"><div class="tool-head"><span class="tool-no">46</span><h3 class="tool-name">내열 실리콘 오븐장갑</h3></div><p class="tool-reason">뚝배기·에어프라이어 화상 방지</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">실리콘 오븐장갑 주방장갑</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTt5g4Gdg" target="_blank" rel="noopener noreferrer sponsored" data-tool="46-내열-실리콘-오븐장갑" aria-label="내열 실리콘 오븐장갑 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="47-냄비받침실리콘"><span class="tool-ico" aria-hidden="true">🍽️</span><div class="tool-main"><div class="tool-head"><span class="tool-no">47</span><h3 class="tool-name">냄비받침(실리콘)</h3></div><p class="tool-reason">뜨거운 뚝배기·팬 식탁 보호</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">내열 실리콘 냄비받침</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTusOLyy4" target="_blank" rel="noopener noreferrer sponsored" data-tool="47-냄비받침실리콘" aria-label="냄비받침(실리콘) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="48-싱크대-음식물-거름망"><span class="tool-ico" aria-hidden="true">🗑️</span><div class="tool-main"><div class="tool-head"><span class="tool-no">48</span><h3 class="tool-name">싱크대 음식물 거름망</h3></div><p class="tool-reason">설거지 후 정리 베스트셀러</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">스텐 싱크대 음식물 거름망</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTuPRQLld" target="_blank" rel="noopener noreferrer sponsored" data-tool="48-싱크대-음식물-거름망" aria-label="싱크대 음식물 거름망 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="49-일회용-수세미롤형"><span class="tool-ico" aria-hidden="true">🧽</span><div class="tool-main"><div class="tool-head"><span class="tool-no">49</span><h3 class="tool-name">일회용 수세미(롤형)</h3></div><p class="tool-reason">기름진 팬 설거지 재구매 1위</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">코멧 일회용 수세미 롤형</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTvc2HToq" target="_blank" rel="noopener noreferrer sponsored" data-tool="49-일회용-수세미롤형" aria-label="일회용 수세미(롤형) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article>
+<article class="tool" data-cat="보관·위생·소모품" data-tool="50-밀폐-봉지-클립실링기"><span class="tool-ico" aria-hidden="true">📎</span><div class="tool-main"><div class="tool-head"><span class="tool-no">50</span><h3 class="tool-name">밀폐 봉지 클립(실링기)</h3></div><p class="tool-reason">라면·가루·과자 습기 차단</p><p class="tool-tag"><span class="tool-tag-label">추천 검색어</span> <span class="tool-search">봉지 클립 밀봉 집게 세트</span></p><div class="tool-foot"><span class="badge badge-none">배송 확인 필요</span><a class="cta tool-cta" href="https://link.coupang.com/a/jVTvAg0cBU" target="_blank" rel="noopener noreferrer sponsored" data-tool="50-밀폐-봉지-클립실링기" aria-label="밀폐 봉지 클립(실링기) 쿠팡에서 보기">쿠팡 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></article></main>
+    <div id="toolEmpty" class="empty" hidden>
+      <h2>딱 맞는 조리도구가 없어요</h2>
+      <p id="toolEmptyMsg"></p>
+      <button id="toolEmptyClear" class="btn" type="button">검색어 지우기</button>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>내일 뭐 먹지? 조리도구 50</strong> · 배송 정보는 쿠팡에서 확인해 주세요. 배송 표기는 시트 기준 ‘확인 필요’ 상태예요.</p>
+    <p>쿠팡 파트너스 링크를 통해 구매하시면 이 채널에 일정 수수료가 지급됩니다. 구매 가격은 그대로예요.</p>
+  </footer>
+</div>
+</section>
 
 <script>
 (function () {
@@ -937,6 +1143,224 @@
 })();
 
 </script>
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ── 메인 탭 전환 (🥗 레시피 재료 / 🍳 조리도구 50) ── */
+  var tabRecipes = document.getElementById('tabRecipes');
+  var tabTools = document.getElementById('tabTools');
+  var panelRecipes = document.getElementById('panelRecipes');
+  var panelTools = document.getElementById('panelTools');
+
+  function showTab(which, opts) {
+    opts = opts || {};
+    var isTools = which === 'tools';
+    tabRecipes.setAttribute('aria-selected', isTools ? 'false' : 'true');
+    tabTools.setAttribute('aria-selected', isTools ? 'true' : 'false');
+    panelRecipes.hidden = isTools;
+    panelTools.hidden = !isTools;
+    var shown = isTools ? panelTools : panelRecipes;
+    var other = isTools ? panelRecipes : panelTools;
+    other.classList.remove('tabpanel-in');
+    shown.classList.remove('tabpanel-in');
+    if (!reduceMotion && !opts.noAnim) {
+      void shown.offsetWidth;
+      shown.classList.add('tabpanel-in');
+    }
+    if (opts.scrollTop) window.scrollTo(0, 0);
+    try { window.dispatchEvent(new Event('scroll')); } catch (err) { /* older browsers */ }
+  }
+
+  function hashTab() {
+    var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    return h === 'tools' ? 'tools' : 'recipes';
+  }
+
+  function writeHash(isTools) {
+    try {
+      var base = location.pathname + location.search;
+      history.replaceState(null, '', isTools ? base + '#tools' : base);
+    } catch (err) {
+      if (isTools) location.hash = 'tools';
+    }
+  }
+
+  if (tabRecipes && tabTools && panelRecipes && panelTools) {
+    tabRecipes.addEventListener('click', function () {
+      writeHash(false);
+      showTab('recipes', { scrollTop: true });
+    });
+    tabTools.addEventListener('click', function () {
+      writeHash(true);
+      showTab('tools', { scrollTop: true });
+    });
+    [tabRecipes, tabTools].forEach(function (btn) {
+      btn.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        var next = btn === tabRecipes ? tabTools : tabRecipes;
+        next.focus();
+        next.click();
+      });
+    });
+    window.addEventListener('hashchange', function () {
+      showTab(hashTab(), { scrollTop: true });
+    });
+    showTab(hashTab(), { noAnim: true });
+  }
+
+  /* ── 조리도구 50: 카테고리 필터 + 실시간 검색 ── */
+  var toolList = document.getElementById('toolList');
+  if (!toolList) return;
+  var toolQ = document.getElementById('toolQ');
+  var toolClear = document.getElementById('toolClear');
+  var toolCats = document.getElementById('toolCats');
+  var toolResult = document.getElementById('toolResult');
+  var toolReset = document.getElementById('toolReset');
+  var toolEmpty = document.getElementById('toolEmpty');
+  var toolEmptyMsg = document.getElementById('toolEmptyMsg');
+  var toolEmptyClear = document.getElementById('toolEmptyClear');
+  var catBtns = Array.prototype.slice.call(toolCats.querySelectorAll('.cat-chip'));
+
+  var TOOLS = [];
+  Array.prototype.slice.call(toolList.querySelectorAll('.tool')).forEach(function (card) {
+    var nameEl = card.querySelector('.tool-name');
+    var reasonEl = card.querySelector('.tool-reason');
+    var searchEl = card.querySelector('.tool-search');
+    TOOLS.push({
+      el: card,
+      cat: card.dataset.cat,
+      nameEl: nameEl, reasonEl: reasonEl, searchEl: searchEl,
+      name: nameEl.textContent,
+      reason: reasonEl.textContent,
+      search: searchEl.textContent,
+      hasLink: !!card.querySelector('.tool-cta')
+    });
+  });
+
+  var defaultStat = toolResult.textContent;
+  var tstate = { q: '', cat: 'all' };
+
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, ''); }
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function highlight(text, q) {
+    var out = esc(text);
+    var chars = q.replace(/\s+/g, '').split('');
+    if (!chars.length) return out;
+    var re = new RegExp(chars.map(escRe).join('\\s*'), 'gi');
+    return out.replace(re, function (m) { return '<mark>' + m + '</mark>'; });
+  }
+  function setMark(el, text, active, q) {
+    if (active) {
+      el.innerHTML = highlight(text, q);
+      el.dataset.marked = '1';
+    } else if (el.dataset.marked === '1') {
+      el.textContent = text;
+      el.dataset.marked = '0';
+    }
+  }
+
+  function refreshTools() {
+    var qRaw = tstate.q.trim();
+    var nq = norm(qRaw);
+    var vis = 0, visLinks = 0;
+
+    TOOLS.forEach(function (t) {
+      var catOk = tstate.cat === 'all' || t.cat === tstate.cat;
+      var qOk = !nq || norm(t.name + ' ' + t.search + ' ' + t.reason + ' ' + t.cat).indexOf(nq) !== -1;
+      var show = catOk && qOk;
+      t.el.hidden = !show;
+      if (show) {
+        vis++;
+        if (t.hasLink) visLinks++;
+      }
+      var markOn = show && !!nq;
+      setMark(t.nameEl, t.name, markOn, qRaw);
+      setMark(t.reasonEl, t.reason, markOn, qRaw);
+      setMark(t.searchEl, t.search, markOn, qRaw);
+    });
+
+    var catLabel = '';
+    if (tstate.cat !== 'all') {
+      catBtns.forEach(function (b) { if (b.dataset.cat === tstate.cat) catLabel = b.dataset.cat; });
+    }
+
+    if (nq) {
+      toolResult.textContent = '‘' + qRaw + '’ 검색 결과' + (catLabel ? ' · ' + catLabel : '') + ' · ' + vis + '개';
+    } else if (tstate.cat !== 'all') {
+      toolResult.textContent = '‘' + catLabel + '’ · ' + vis + '개 · 쿠팡 링크 ' + visLinks + '개';
+    } else {
+      toolResult.textContent = defaultStat;
+    }
+
+    toolClear.hidden = !tstate.q;
+    toolReset.hidden = !(tstate.q || tstate.cat !== 'all');
+
+    if (vis === 0) {
+      toolEmpty.hidden = false;
+      toolEmptyMsg.textContent = '‘' + qRaw + '’에 맞는 조리도구를 찾지 못했어요. 다른 검색어로 찾아보세요.' +
+        (tstate.cat !== 'all' ? ' ‘전체’로 바꾸면 더 많이 나와요.' : '');
+      toolEmptyClear.hidden = !qRaw;
+    } else {
+      toolEmpty.hidden = true;
+    }
+  }
+
+  function setCat(cat) {
+    tstate.cat = cat;
+    catBtns.forEach(function (b) {
+      var on = b.dataset.cat === cat;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.classList.toggle('on', on);
+      if (on && b.scrollIntoView && b.parentNode && b.parentNode.scrollWidth > b.parentNode.clientWidth) {
+        try { b.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (err) { /* ignore */ }
+      }
+    });
+    refreshTools();
+  }
+
+  function clearToolQuery() {
+    toolQ.value = '';
+    tstate.q = '';
+    refreshTools();
+  }
+
+  catBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setCat(b.dataset.cat); });
+  });
+
+  toolQ.addEventListener('input', function () {
+    tstate.q = toolQ.value;
+    refreshTools();
+  });
+  toolQ.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && tstate.q) { e.preventDefault(); clearToolQuery(); }
+  });
+  toolClear.addEventListener('click', function () { clearToolQuery(); toolQ.focus(); });
+  toolReset.addEventListener('click', function () {
+    toolQ.value = '';
+    tstate.q = '';
+    setCat('all');
+  });
+  toolEmptyClear.addEventListener('click', function () {
+    toolQ.value = '';
+    tstate.q = '';
+    setCat('all');
+    toolQ.focus();
+  });
+
+  refreshTools();
+})();
+
+</script>
 <script data-goatcounter="https://naeilmenu.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script>
@@ -950,6 +1374,20 @@
     var name = ing.textContent.trim().replace(/\s+/g, ' ').replace(/\//g, '·');
     window.goatcounter.count({
       path: 'click/coupang/' + ep.dataset.ep + '/' + name,
+      event: true
+    });
+  }, true);
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a.tool-cta') : null;
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var slug = a.getAttribute('data-tool') || '';
+    if (!slug) return;
+    window.goatcounter.count({
+      path: 'tool/' + slug,
       event: true
     });
   }, true);
