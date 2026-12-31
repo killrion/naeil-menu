@@ -1275,7 +1275,7 @@
 
     TOOLS.forEach(function (t) {
       var catOk = tstate.cat === 'all' || t.cat === tstate.cat;
-      var qOk = !nq || norm(t.name + ' ' + t.search + ' ' + t.reason + ' ' + t.cat).indexOf(nq) !== -1;
+      var qOk = !nq || norm(t.name + ' ' + t.search + ' ' + t.reason).indexOf(nq) !== -1;
       var show = catOk && qOk;
       t.el.hidden = !show;
       if (show) {
