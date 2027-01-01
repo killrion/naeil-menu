@@ -350,12 +350,12 @@ a.card.row-card { display: flex; align-items: stretch; }
 }
 .cat-notice[hidden] { display: none; }
 
-/* 하위 카테고리 · 회차 필 버튼 (같은 둥근 필 스타일) */
-.sub-nav, .ep-nav {
+/* 하위 카테고리 필 버튼 (둥근 필 스타일) */
+.sub-nav {
   display: flex; flex-wrap: wrap; gap: 6px;
   margin: 14px 0 4px;
 }
-.sub-btn, .ep-btn {
+.sub-btn {
   border: 1px solid var(--line); background: var(--card); cursor: pointer;
   font: inherit; font-size: 14px; font-weight: 700;
   color: var(--sub);
@@ -363,9 +363,53 @@ a.card.row-card { display: flex; align-items: stretch; }
   -webkit-tap-highlight-color: transparent;
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
-.sub-btn[aria-pressed="true"], .ep-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.sub-btn:focus-visible, .ep-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .sub-btn, .ep-btn { transition: none; } }
+.sub-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sub-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sub-btn { transition: none; } }
+
+/* 요리쇼츠 편 선택: 3줄 정도 보이는 세로 스크롤 텍스트 메뉴 박스 */
+.ep-menu {
+  --ep-row: 40px;
+  margin: 14px 0 8px;
+  max-height: calc(var(--ep-row) * 3.2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 0;
+  scrollbar-width: thin;
+}
+.ep-item {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; height: var(--ep-row);
+  margin: 0; padding: 0 12px;
+  border: 0; border-bottom: 1px solid var(--line);
+  background: transparent; color: var(--ink);
+  font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3;
+  text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s ease, color .15s ease;
+}
+.ep-item:last-child { border-bottom: 0; }
+.ep-item-code {
+  flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 36px; padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--chip); color: var(--sub);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .01em;
+}
+.ep-item-name, .ep-item-all-label {
+  flex: 1 1 auto; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ep-item[aria-pressed="true"] { background: #ff9f1c; color: #1c1508; font-weight: 700; }
+.ep-item[aria-pressed="true"] .ep-item-code { background: rgba(28, 21, 8, .18); color: #1c1508; }
+.ep-item:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .ep-item { transition: none; } }
 .sub-group[hidden] { display: none; }
 .ep-group[hidden] { display: none; }
 .sub-label { margin-top: 24px; }
@@ -553,9 +597,9 @@ footer { margin-top: 34px; padding: 0 6px; text-align: center; }
       <section class="cat-section" data-cat="cooking" aria-label="요리쇼츠 재료">
         <h2 class="section-label">요리쇼츠 재료</h2>
         <p class="cat-notice" data-notice="cooking">영상 제작 당시 작성한 제품 링크 이므로 가격이 일부 변동되거나 품절 될 수 있어요.</p>
-        <p class="ing-intro">최근 올라온 영상부터 22번에서 1번 순서로 모았어요. 번호를 누르면 그 회차 재료만 보여요.</p>
+        <p class="ing-intro">최근 올라온 영상부터 22번에서 1번 순서로 모았어요. 위 목록에서 편을 고르면 그 회차 재료만 보여요.</p>
 
-        <nav class="ep-nav" id="episodeNav" aria-label="요리쇼츠 영상 번호"><button class="ep-btn" type="button" data-ep-filter="all" aria-pressed="true">전체</button><button class="ep-btn" type="button" data-ep-filter="22" aria-pressed="false" aria-label="22번 영상 재료만 보기">22</button><button class="ep-btn" type="button" data-ep-filter="21" aria-pressed="false" aria-label="21번 영상 재료만 보기">21</button><button class="ep-btn" type="button" data-ep-filter="20" aria-pressed="false" aria-label="20번 영상 재료만 보기">20</button><button class="ep-btn" type="button" data-ep-filter="19" aria-pressed="false" aria-label="19번 영상 재료만 보기">19</button><button class="ep-btn" type="button" data-ep-filter="18" aria-pressed="false" aria-label="18번 영상 재료만 보기">18</button><button class="ep-btn" type="button" data-ep-filter="17" aria-pressed="false" aria-label="17번 영상 재료만 보기">17</button><button class="ep-btn" type="button" data-ep-filter="16" aria-pressed="false" aria-label="16번 영상 재료만 보기">16</button><button class="ep-btn" type="button" data-ep-filter="15" aria-pressed="false" aria-label="15번 영상 재료만 보기">15</button><button class="ep-btn" type="button" data-ep-filter="14" aria-pressed="false" aria-label="14번 영상 재료만 보기">14</button><button class="ep-btn" type="button" data-ep-filter="13" aria-pressed="false" aria-label="13번 영상 재료만 보기">13</button><button class="ep-btn" type="button" data-ep-filter="12" aria-pressed="false" aria-label="12번 영상 재료만 보기">12</button><button class="ep-btn" type="button" data-ep-filter="11" aria-pressed="false" aria-label="11번 영상 재료만 보기">11</button><button class="ep-btn" type="button" data-ep-filter="10" aria-pressed="false" aria-label="10번 영상 재료만 보기">10</button><button class="ep-btn" type="button" data-ep-filter="9" aria-pressed="false" aria-label="9번 영상 재료만 보기">9</button><button class="ep-btn" type="button" data-ep-filter="8" aria-pressed="false" aria-label="8번 영상 재료만 보기">8</button><button class="ep-btn" type="button" data-ep-filter="7" aria-pressed="false" aria-label="7번 영상 재료만 보기">7</button><button class="ep-btn" type="button" data-ep-filter="6" aria-pressed="false" aria-label="6번 영상 재료만 보기">6</button><button class="ep-btn" type="button" data-ep-filter="5" aria-pressed="false" aria-label="5번 영상 재료만 보기">5</button><button class="ep-btn" type="button" data-ep-filter="4" aria-pressed="false" aria-label="4번 영상 재료만 보기">4</button><button class="ep-btn" type="button" data-ep-filter="3" aria-pressed="false" aria-label="3번 영상 재료만 보기">3</button><button class="ep-btn" type="button" data-ep-filter="2" aria-pressed="false" aria-label="2번 영상 재료만 보기">2</button><button class="ep-btn" type="button" data-ep-filter="1" aria-pressed="false" aria-label="1번 영상 재료만 보기">1</button></nav>
+        <nav class="ep-menu" id="episodeNav" aria-label="요리쇼츠 편 선택"><button class="ep-item ep-item-all" type="button" data-ep-filter="all" aria-pressed="true"><span class="ep-item-all-label">전체 보기 (22편 · 194개)</span></button><button class="ep-item" type="button" data-ep-filter="22" aria-pressed="false" aria-label="022번 영상 · 김신영 봄동새우전 재료만 보기"><span class="ep-item-code">022</span><span class="ep-item-name">김신영 봄동새우전</span></button><button class="ep-item" type="button" data-ep-filter="21" aria-pressed="false" aria-label="021번 영상 · 김풍 탄탄면 응용 땅콩버터 불닭볶음면 재료만 보기"><span class="ep-item-code">021</span><span class="ep-item-name">김풍 탄탄면 응용 땅콩버터 불닭볶음면</span></button><button class="ep-item" type="button" data-ep-filter="20" aria-pressed="false" aria-label="020번 영상 · 양념게장 소스 참치마요 덮밥 재료만 보기"><span class="ep-item-code">020</span><span class="ep-item-name">양념게장 소스 참치마요 덮밥</span></button><button class="ep-item" type="button" data-ep-filter="19" aria-pressed="false" aria-label="019번 영상 · 뒤집는치즈피자 재료만 보기"><span class="ep-item-code">019</span><span class="ep-item-name">뒤집는치즈피자</span></button><button class="ep-item" type="button" data-ep-filter="18" aria-pressed="false" aria-label="018번 영상 · 냉동만두볶음밥 재료만 보기"><span class="ep-item-code">018</span><span class="ep-item-name">냉동만두볶음밥</span></button><button class="ep-item" type="button" data-ep-filter="17" aria-pressed="false" aria-label="017번 영상 · 미니계란프라이 재료만 보기"><span class="ep-item-code">017</span><span class="ep-item-name">미니계란프라이</span></button><button class="ep-item" type="button" data-ep-filter="16" aria-pressed="false" aria-label="016번 영상 · 김신영 봄동전 재료만 보기"><span class="ep-item-code">016</span><span class="ep-item-name">김신영 봄동전</span></button><button class="ep-item" type="button" data-ep-filter="15" aria-pressed="false" aria-label="015번 영상 · 차승원 식용유 5분 김치찌개 재료만 보기"><span class="ep-item-code">015</span><span class="ep-item-name">차승원 식용유 5분 김치찌개</span></button><button class="ep-item" type="button" data-ep-filter="14" aria-pressed="false" aria-label="014번 영상 · 성시경 감바스 짜파게티 재료만 보기"><span class="ep-item-code">014</span><span class="ep-item-name">성시경 감바스 짜파게티</span></button><button class="ep-item" type="button" data-ep-filter="13" aria-pressed="false" aria-label="013번 영상 · 야노 시호 콜라·된장 짜장면 재료만 보기"><span class="ep-item-code">013</span><span class="ep-item-name">야노 시호 콜라·된장 짜장면</span></button><button class="ep-item" type="button" data-ep-filter="12" aria-pressed="false" aria-label="012번 영상 · 김신영 양념게장 소스 봄동비빔국수 재료만 보기"><span class="ep-item-code">012</span><span class="ep-item-name">김신영 양념게장 소스 봄동비빔국수</span></button><button class="ep-item" type="button" data-ep-filter="11" aria-pressed="false" aria-label="011번 영상 · 정승제 걸쭉한 쌀라면 재료만 보기"><span class="ep-item-code">011</span><span class="ep-item-name">정승제 걸쭉한 쌀라면</span></button><button class="ep-item" type="button" data-ep-filter="10" aria-pressed="false" aria-label="010번 영상 · 순두부 열라면 재료만 보기"><span class="ep-item-code">010</span><span class="ep-item-name">순두부 열라면</span></button><button class="ep-item" type="button" data-ep-filter="9" aria-pressed="false" aria-label="009번 영상 · 한가인 원팬 토마토 치킨 카레 재료만 보기"><span class="ep-item-code">009</span><span class="ep-item-name">한가인 원팬 토마토 치킨 카레</span></button><button class="ep-item" type="button" data-ep-filter="8" aria-pressed="false" aria-label="008번 영상 · 김풍 토마토당면탕 재료만 보기"><span class="ep-item-code">008</span><span class="ep-item-name">김풍 토마토당면탕</span></button><button class="ep-item" type="button" data-ep-filter="7" aria-pressed="false" aria-label="007번 영상 · 김설현 짜장라면 재료만 보기"><span class="ep-item-code">007</span><span class="ep-item-name">김설현 짜장라면</span></button><button class="ep-item" type="button" data-ep-filter="6" aria-pressed="false" aria-label="006번 영상 · 전현무 계란김국 재료만 보기"><span class="ep-item-code">006</span><span class="ep-item-name">전현무 계란김국</span></button><button class="ep-item" type="button" data-ep-filter="5" aria-pressed="false" aria-label="005번 영상 · 밀푀유 나베 재료만 보기"><span class="ep-item-code">005</span><span class="ep-item-name">밀푀유 나베</span></button><button class="ep-item" type="button" data-ep-filter="4" aria-pressed="false" aria-label="004번 영상 · 젼언니 쪽파라면 재료만 보기"><span class="ep-item-code">004</span><span class="ep-item-name">젼언니 쪽파라면</span></button><button class="ep-item" type="button" data-ep-filter="3" aria-pressed="false" aria-label="003번 영상 · 딸기 머랭롤 재료만 보기"><span class="ep-item-code">003</span><span class="ep-item-name">딸기 머랭롤</span></button><button class="ep-item" type="button" data-ep-filter="2" aria-pressed="false" aria-label="002번 영상 · 두부조림 재료만 보기"><span class="ep-item-code">002</span><span class="ep-item-name">두부조림</span></button><button class="ep-item" type="button" data-ep-filter="1" aria-pressed="false" aria-label="001번 영상 · 기사식당st 제육볶음 재료만 보기"><span class="ep-item-code">001</span><span class="ep-item-name">기사식당st 제육볶음</span></button></nav>
         <div class="ep-group" data-ep="22" id="ep022">
           <h3 class="menu-label"><span class="ep-badge" aria-label="022번 영상">022</span><span class="menu-title">김신영 봄동새우전</span><span class="menu-count">재료 6종</span><a class="ep-shorts" href="https://youtube.com/shorts/GRxWMC3WP9w" target="_blank" rel="noopener" aria-label="김신영 봄동새우전 쇼츠 영상 보기">쇼츠 보기 →</a></h3>
           <div class="list">
@@ -1095,9 +1139,11 @@ footer { margin-top: 34px; padding: 0 6px; text-align: center; }
   window.addEventListener('resize', refreshBarTop);
   window.addEventListener('load', refreshBarTop);
 
-  var epBtns = $all('#episodeNav .ep-btn');
+  var epBtns = $all('#episodeNav .ep-item');
   var epGroups = $all('.ep-group');
   var epNav = document.getElementById('episodeNav');
+  /* 기본 선택 = 최신 편(맨 위 그룹, 022 김신영 봄동새우전) */
+  var latestEp = epGroups.length ? epGroups[0].dataset.ep : 'all';
 
   function subSet(sec) {
     if (!sec) return null;
@@ -1112,10 +1158,23 @@ footer { margin-top: 34px; padding: 0 6px; text-align: center; }
   var deskSet = subSet($('.cat-section[data-cat="desk"]'));
   var toolsSet = subSet($('.cat-section[data-cat="tools"]'));
 
-  var state = { filter: 'all', ep: 'all', desk: 'all', tools: 'all' };
+  var state = { filter: 'all', ep: latestEp, desk: 'all', tools: 'all' };
 
   function subValue(key) { return key === 'desk' ? state.desk : state.tools; }
   function setSubValue(key, val) { if (key === 'desk') state.desk = val; else state.tools = val; }
+
+  /* 전체 탭에서는 22편 전체가 보이므로 '전체 보기'가 선택 상태.
+     요리쇼츠 재료 탭에서는 state.ep(기본 최신 편)만 보인다. */
+  function shownEp() { return state.filter === 'cooking' ? state.ep : 'all'; }
+
+  /* 선택된 행이 스크롤 박스 밖이면 박스 안에서만 보이도록 맞춘다. */
+  function revealEpButton(btn) {
+    if (!btn || !epNav || !epNav.clientHeight) return;
+    var br = btn.getBoundingClientRect(), nr = epNav.getBoundingClientRect();
+    if (br.top < nr.top || br.bottom > nr.bottom) {
+      epNav.scrollTop += (br.top - nr.top) - (epNav.clientHeight - br.height) / 2;
+    }
+  }
 
   function render() {
     tabs.forEach(function (tab) {
@@ -1124,11 +1183,15 @@ footer { margin-top: 34px; padding: 0 6px; text-align: center; }
     sections.forEach(function (section) {
       section.hidden = state.filter !== 'all' && section.dataset.cat !== state.filter;
     });
+    var activeEp = shownEp();
+    var activeBtn = null;
     epBtns.forEach(function (btn) {
-      btn.setAttribute('aria-pressed', btn.dataset.epFilter === state.ep ? 'true' : 'false');
+      var on = btn.dataset.epFilter === activeEp;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) activeBtn = btn;
     });
     epGroups.forEach(function (group) {
-      group.hidden = state.ep !== 'all' && group.dataset.ep !== state.ep;
+      group.hidden = activeEp !== 'all' && group.dataset.ep !== activeEp;
     });
     [deskSet, toolsSet].forEach(function (set) {
       if (!set) return;
@@ -1140,19 +1203,20 @@ footer { margin-top: 34px; padding: 0 6px; text-align: center; }
         group.hidden = val !== 'all' && group.dataset.sub !== val;
       });
     });
+    revealEpButton(activeBtn);
   }
 
   function hashForState() {
     if (state.filter === 'all') return '';
     if (state.filter === 'desk') return state.desk === 'all' ? '#desk' : '#desk-' + state.desk;
     if (state.filter === 'tools') return state.tools === 'all' ? '#tools' : '#tools-' + state.tools;
-    if (state.filter === 'cooking') return state.ep === 'all' ? '#cooking' : '#cooking-' + state.ep;
+    if (state.filter === 'cooking') return state.ep === 'all' ? '#cooking-all' : '#cooking-' + state.ep;
     return '#' + state.filter;
   }
 
   function stateFromHash(raw) {
     var h = (raw || '').replace(/^#/, '');
-    var s = { filter: 'all', ep: 'all', desk: 'all', tools: 'all' };
+    var s = { filter: 'all', ep: latestEp, desk: 'all', tools: 'all' };
     if (!h || h === 'all') return s;
     if (h === 'newyear') { s.filter = 'newyear'; return s; }
     if (h === 'desk') { s.filter = 'desk'; return s; }
@@ -1212,7 +1276,7 @@ footer { margin-top: 34px; padding: 0 6px; text-align: center; }
       if (f === 'all') { state.ep = 'all'; state.desk = 'all'; state.tools = 'all'; }
       if (f === 'desk') state.desk = 'all';
       if (f === 'tools') state.tools = 'all';
-      if (f === 'cooking') state.ep = 'all';
+      if (f === 'cooking') state.ep = latestEp;   /* 요리쇼츠 재료 진입 시 최신 편 기본 선택 */
       render();
       refreshBarTop();
       var target = Math.max(barTop - 12, 0);
@@ -1249,7 +1313,7 @@ footer { margin-top: 34px; padding: 0 6px; text-align: center; }
   });
 
   /* 주소 해시로 바로 열기 (#newyear, #desk, #desk-stationery, #desk-living,
-     #cooking, #cooking-22, #tools, #tools-0 ~ #tools-4) */
+     #cooking → 최신 편 기본 선택, #cooking-22, #cooking-all, #tools, #tools-0 ~ #tools-4) */
   setState(stateFromHash(location.hash));
   window.addEventListener('hashchange', function () {
     setState(stateFromHash(location.hash));
